@@ -9,3 +9,6 @@ Jalankan `node audit.mjs` (butuh Node 18+) untuk menguji jalur karakter terhadap
 2. Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)` → Save.
 3. Buka `https://USERNAME.github.io/NAMA-REPO/`.
 Uji lokal: jalankan `python3 -m http.server` lalu buka `http://localhost:8000` (ES module tidak jalan lewat file://).
+
+## Kontrol kamera
+AUTO TOUR (kanan→kiri), PAUSE/RESUME, RESET, FREE VIEW. Manual ala game: scroll/pinch zoom ke arah kursor, tahan tombol ＋/－, W/S zoom, A/D geser, Q/E putar, Shift = cepat. Klik karakter untuk mengikuti & melihat detail.
