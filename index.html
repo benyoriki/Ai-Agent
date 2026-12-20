@@ -3,50 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#07122b">
-<title>KANTOR ANGEN AI – Virtual Office Simulation</title>
+<meta name="theme-color" content="#0a1a3a">
+<title>KANTOR ANGEN AI – Professional AI Workforce Office (Simulation)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
-<body>
-<div id="splash"><h1>KANTOR ANGEN <b>AI</b></h1><p>VIRTUAL OFFICE SIMULATION</p><div class="bar"><i id="pb"></i></div><span id="pp">0%</span><small>Memuat denah 3D dan karakter…</small></div>
+<body class="d">
+<div id="splash"><h1>KANTOR ANGEN <b>AI</b></h1><p>PROFESSIONAL AI WORKFORCE OFFICE</p><div class="bar"><i id="pb"></i></div><span id="pp">0%</span><small>Memuat denah 3D dan karakter…</small></div>
 <div id="app">
-<header class="gl">
-  <div class="logo">KANTOR ANGEN <b>AI</b><small>Virtual Office Simulation</small></div>
-  <div class="chip"><i></i><span>SIMULATION MODE</span></div>
-  <div class="clock"><b id="clk">--:--:--</b><small id="dt"></small></div>
-  <div class="stats"><span><i>👥</i><b>12</b><small>Karyawan</small></span><span><i>🖥</i><b>9</b><small>Komputer</small></span><span><i>🏢</i><b>9</b><small>Ruangan</small></span><span><i>⚡</i><b id="run">RUNNING</b><small>Simulasi</small></span></div>
+<header class="pn">
+  <div class="logo"><span class="mark">K</span><div>KANTOR ANGEN <b>AI</b><small>AI Workforce Office</small></div></div>
+  <div class="chip"><i></i><span>SIMULATION</span></div>
+  <div class="clock hd" title="Jam realtime"><b id="clk">--:--:--</b><small id="dt"></small></div>
+  <div class="clock sim" title="Jam simulasi kantor"><b id="sclk">08:00</b><small id="sday">Hari 1</small></div>
+  <div class="stats"><span><b>12</b><small>Karyawan</small></span><span><b>9</b><small>Komputer</small></span><span class="wide"><b id="actst">-</b><small>Aktivitas</small></span><span><b id="run">RUNNING</b><small>Simulasi</small></span></div>
   <div class="seg"><button data-m="day" class="on" title="Mode siang" aria-label="Mode siang">☀<em> Siang</em></button><button data-m="night" title="Mode malam" aria-label="Mode malam">☾<em> Malam</em></button></div>
+  <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
 </header>
-
-<nav id="rooms" class="gl" aria-label="Daftar ruangan"><div class="nh"><b>Daftar Ruangan</b><button id="rx" aria-label="Tutup daftar">✕</button></div><div id="rl"></div></nav>
 
 <main id="stage">
   <canvas id="c"></canvas><div id="labels"></div>
-  <div id="cam" class="gl">
+  <div id="cam" class="pn">
     <button data-v="in" title="Zoom in" aria-label="Zoom in">＋</button><button data-v="out" title="Zoom out" aria-label="Zoom out">－</button>
     <button data-v="iso" title="Reset kamera" aria-label="Reset kamera">⟲</button><button data-v="top" title="Top view" aria-label="Top view">⬒</button>
     <button data-v="front" class="dk" title="Front view">F</button><button data-v="side" class="dk" title="Side view">S</button>
     <button id="fs" title="Layar penuh" aria-label="Layar penuh">⛶</button>
   </div>
-  <div id="tour" class="gl"><button data-t="tour" class="on" title="Auto Tour">🎥<em> AUTO TOUR</em></button><button data-t="pause" title="Pause Camera">❚❚<em> PAUSE CAMERA</em></button><button data-t="resume" title="Resume">▶<em> RESUME</em></button><button data-t="reset" title="Reset Camera">⟲<em> RESET CAMERA</em></button><button data-t="free" title="Free View">✥<em> FREE VIEW</em></button></div>
+  <div id="tour" class="pn"><button data-t="tour" class="on" title="Auto Tour">🎥<em> AUTO TOUR</em></button><button data-t="pause" title="Pause Camera">❚❚<em> PAUSE CAMERA</em></button><button data-t="resume" title="Resume">▶<em> RESUME</em></button><button data-t="reset" title="Reset Camera">⟲<em> RESET CAMERA</em></button><button data-t="free" title="Free View">✥<em> FREE VIEW</em></button></div>
   <div id="area"></div><div id="feed" class="dk"></div><div id="hint" class="dk">Scroll / pinch: zoom · W/S: zoom · A/D: geser · Q/E: putar · Shift: cepat</div>
-  <div id="note">DEMO PROTOTYPE – ALL ACTIVITIES ARE SIMULATED</div>
+  <div id="note">PROTOTYPE – SEMUA AKTIVITAS ADALAH SIMULASI</div>
 </main>
 
-<aside id="info" class="gl peek">
+<aside id="info" class="pn peek">
   <button id="tg" class="grab" aria-label="Perbesar/perkecil panel"><i></i></button>
-  <div id="ih"><b id="in">Ketuk karakter atau ruangan</b><button id="ix" aria-label="Tutup panel">✕</button></div>
-  <p id="id">Ketuk ruangan, nama di daftar, atau karakter untuk melihat detail.</p>
-  <dl><dt>Karyawan</dt><dd id="is">-</dd><dt>Komputer</dt><dd id="ic">-</dd><dt>Status</dt><dd id="it">-</dd><dt>Aktivitas</dt><dd id="ia">-</dd></dl>
-  <div class="row"><button id="fo" class="pri">Fokus ke area</button><button id="bk">Tampilan penuh</button></div>
-  <small class="sim">Semua aktivitas adalah simulasi lokal.</small>
+  <div id="ih"><b id="in">Dashboard Kantor</b><span><button id="bk" title="Kembali ke dashboard">Dashboard</button><button id="ix" aria-label="Tutup panel">✕</button></span></div>
+  <div id="ib"></div>
 </aside>
 
-<footer id="ctl" class="gl">
-  <button id="rm" class="mo" aria-label="Daftar ruangan">☰<em> Ruangan</em></button>
+<footer id="ctl" class="pn">
   <button id="play" class="pri" title="Jalankan simulasi">▶<em> Play</em></button>
   <button id="pause" title="Jeda simulasi">❚❚<em> Pause</em></button>
   <button id="reset" title="Reset simulasi">↻<em> Reset</em></button>
@@ -54,7 +50,16 @@
   <button data-m="day" class="on dk" title="Mode siang">☀<em> Day</em></button><button data-m="night" class="dk" title="Mode malam">☾<em> Night</em></button>
   <span class="sep"></span>
   <button data-s="1" class="on">Normal</button><button data-s="2">2x</button><button data-s="4">4x</button>
+  <span id="hsave" class="hs dk"></span>
 </footer>
+
+<div id="scrim"></div>
+<aside id="drawer" class="pn" aria-label="Menu utama">
+  <div class="dh"><b id="dtitle">Dashboard</b><button id="dx" aria-label="Tutup menu">✕</button></div>
+  <div class="dwrap"><nav id="dnav"></nav><div id="dbody"></div></div>
+</aside>
+<input id="impf" type="file" accept="application/json,.json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
 </div>
 <script type="module" src="script.js"></script>
 </body>

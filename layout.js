@@ -28,10 +28,6 @@ export const PLANTS=[[4.6,9.3],[15.4,9.3],[17,9.3],[28.7,.7],[39.4,9.3]];
 export const HUBS=[[21.5,6],[22.5,8.2],[23.8,6],[23,4.8],[24.5,7.5],[21.6,8.6],[22,6.5],[23.9,8.7]];
 export const WORKERS=[[1,0,9.4],[1,1,9.4],[1,2,9.4],[2,3,15.35],[2,4,15.35],[6,5,29.4],[6,6,29.4],[6,7,29.4]]; // [ruang, kursi, x pintu sekat/pintu kasir]
 export const SEC={room:7,seat:8,out:[[44.1,15],[44.1,18.7]],back:[[44.1,15],[43.5,15]]};
-export const PATROLS=[
- {room:6,home:[31,7],pts:[[29.5,6.5],[38.5,6.5],[34,8.5],[29.5,8.5]]},
- {room:7,home:[40.2,14],pts:[[40.2,18.7],[47,18.7],[47,11.6],[40.2,11.6]]},
- {room:7,home:[31,11.8],pts:[[39,11.8],[39,16],[31,16],[31,11.8]]}];
 export const DOORZ=11.6,ROWZ=5.4;
 export const side=(sx,roomR)=>sx+.8<roomR-.7?sx+.8:sx-.8;
 export function workerPaths(w,i){
@@ -41,20 +37,49 @@ export function workerPaths(w,i){
  return{out,back,hub:h};
 }
 
-/* ---------- audit tabrakan jalur (jalan di node: lihat README) ---------- */
+
+/* ================= V7: graf jalur (node + sisi lurus) =================
+   Semua sisi diaudit terhadap dinding, meja, kursi, tanaman, pagar tanaman, dan rak berkas. */
+export const NODES={
+ MC:[.6,8.5],MD:[.6,6.4],MZ1:[1,6.4],MZ2:[2.1,6.4],MZ3:[3.1,6.4],S1:[1,5.9],S2:[2.1,5.9],S3:[3.1,5.9],
+ D_SND:[9.4,8.5],D_ADM:[15.35,8.5],C3:[20,8.5],TW:[21.5,8.2],TS:[20.5,7.2],TM:[23,7.2],TE:[24.8,8.9],TD:[23.9,5],TI:[23.9,2.3],TG:[23,9.6],
+ EA:[18.8,6.4],EB:[19.8,5.4],EC:[21.2,5.4],ED:[17.8,5.2],EE:[22.4,5.6],
+ K27:[27,9],K:[29.4,9],KR:[29.4,5.4],A2:[33.2,5.4],AR:[34.5,5.4],A3:[36.7,5.4],AH:[34.5,6.5],V1:[29.7,3.4],V2:[33.2,3.4],V3:[36.7,3.4],
+ SO1:[44.1,15],SO2:[44.1,18.7],SO3:[40.5,18.7],DKM:[40.5,16.2],H2:[39.6,12.6],SO4:[40.5,11.6],DKF:[44,11.6],H3:[44,12.4],B:[47,18.7],C:[47,11.6],G:[49,20.3],
+ DW1:[32,11.6],DW2:[23,11.6],SM1:[21,11.6],SM2:[25,11.6]};
+export const EDGES=[['MC','MD'],['MD','MZ1'],['MZ1','MZ2'],['MZ2','MZ3'],['MZ1','S1'],['MZ2','S2'],['MZ3','S3'],['MC','D_SND'],['D_SND','D_ADM'],['D_ADM','C3'],['C3','TW'],['C3','TS'],['TW','TS'],['TW','TM'],['TS','TM'],
+ ['TM','TD'],['TD','TI'],['TM','TE'],['TM','TG'],['TS','EA'],['TS','EB'],['TS','EC'],['TS','ED'],['TS','EE'],['TE','K27'],['K27','K'],['K','KR'],['KR','V1'],['KR','A2'],['A2','V2'],['A2','AR'],['AR','AH'],['AR','A3'],['A3','V3'],
+ ['SO1','SO2'],['SO2','SO3'],['SO2','B'],['B','C'],['B','G'],['C','DKF'],['DKF','SO4'],['DKF','H3'],['SO3','DKM'],['DKM','SO4'],['SO4','H2'],['SO4','DW1'],['DW1','DW2'],['DW2','SM1'],['DW2','SM2'],['DW2','TG'],['TG','TM']];
+export const SPOTS={pray:['S1','S2','S3'],eat:['EA','EB','EC','ED','EE'],toilet:['TI'],smoke:['SM1','SM2'],visit:['V1','V2','V3']};
+export const RACK=[34.5,7.5]; // rak berkas (bukan komputer) untuk karyawan kasir ke-4
+export const pt=n=>NODES[n];
+const ADJ={};EDGES.forEach(([a,b])=>{const d=Math.hypot(NODES[a][0]-NODES[b][0],NODES[a][1]-NODES[b][1]);(ADJ[a]=ADJ[a]||[]).push([b,d]);(ADJ[b]=ADJ[b]||[]).push([a,d])});
+export function graphRoute(a,b){ // Dijkstra
+ if(a===b)return[a];const D={[a]:0},P={},Q=new Set(Object.keys(NODES));
+ while(Q.size){let u=null;for(const q of Q)if(D[q]!==undefined&&(u===null||D[q]<D[u]))u=q;if(u===null||u===b)break;Q.delete(u);
+  for(const[v,d]of ADJ[u]||[])if(D[v]===undefined||D[u]+d<D[v]){D[v]=D[u]+d;P[v]=u}}
+ if(D[b]===undefined)return null;const r=[b];while(r[0]!==a)r.unshift(P[r[0]]);return r;
+}
+/* personal path (kursi -> node pintu) per karyawan duduk */
+export function seatExit(w,i){const p=workerPaths(w,i).out.slice(0,4);return{pts:p,entry:w[0]===6?'K':(w[2]===9.4?'D_SND':'D_ADM')}}
+
+/* ---------- audit tabrakan jalur ---------- */
 const R=.22;
 const boxes=()=>[
  ...WALLS.map(w=>[Math.min(w[0],w[2])-.125,Math.min(w[1],w[3])-.125,Math.max(w[0],w[2])+.125,Math.max(w[1],w[3])+.125,'dinding']),
  ...DESKS.map(([x,z,w],i)=>[x-w/2,z-.4,x+w/2,z+.4,'meja'+i]),
  ...SEATS.map(([x,z],i)=>[x-.25,z-.2,x+.25,z+.34,'kursi'+i]),
- ...PLANTS.map(([x,z])=>[x-.2,z-.2,x+.2,z+.2,'tanaman'])];
+ ...PLANTS.map(([x,z])=>[x-.2,z-.2,x+.2,z+.2,'tanaman']),
+ [0,13.7,40,14.3,'pagar'],[RACK[0]-.45,RACK[1]-.3,RACK[0]+.45,RACK[1]+.3,'rak']];
 export function auditPaths(){
  const B=boxes(),bad=[];let n=0;
  const chk=(name,pts,own)=>{for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],st=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.05)||1;
   for(let i=0;i<=st;i++){const x=a[0]+(b[0]-a[0])*i/st,z=a[1]+(b[1]-a[1])*i/st;
    for(const q of B){if(q[4]==='kursi'+own)continue;if(x>q[0]-R&&x<q[2]+R&&z>q[1]-R&&z<q[3]+R){bad.push(`${name}: segmen ${k} menembus ${q[4]} di (${x.toFixed(2)},${z.toFixed(2)})`);i=st;break}}}n++}};
- WORKERS.forEach((w,i)=>{const p=workerPaths(w,i);chk('pekerja'+i,[SEATS[w[1]],...p.out,...p.back],w[1])});
- {const s=SEATS[SEC.seat];chk('security-meja',[s,...SEC.out,...SEC.back],SEC.seat)}
- PATROLS.forEach((p,i)=>chk('patroli'+i,[p.home,...p.pts,p.pts[0]],-1));
+ EDGES.forEach(([a,b])=>chk(`sisi ${a}-${b}`,[NODES[a],NODES[b]],-1));
+ WORKERS.forEach((w,i)=>{const e=seatExit(w,i);chk('kursi'+i,[SEATS[w[1]],...e.pts],w[1]);const l=e.pts[e.pts.length-1],q=NODES[e.entry];if(Math.hypot(l[0]-q[0],l[1]-q[1])>.01)bad.push(`kursi${i}: ujung jalur pribadi bukan node ${e.entry}`)});
+ chk('security-kursi',[SEATS[SEC.seat],NODES.SO1],SEC.seat);
  return{segmenDiuji:n,pelanggaran:bad,ok:bad.length===0};
 }
+/* uji dinamis: apakah titik (x,z) menembus benda padat? (own = indeks kursi sendiri yang boleh disentuh) */
+export function hitBox(x,z,own=-1,r=.12){for(const q of boxes()){if(q[4]==='kursi'+own)continue;if(x>q[0]-r&&x<q[2]+r&&z>q[1]-r&&z<q[3]+r)return q[4]}return null}
