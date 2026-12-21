@@ -1,7 +1,7 @@
 /* storage.js – penyimpanan LOKAL (localStorage di browser & perangkat ini saja; bukan cloud, tidak tersinkron antarperangkat).
    Tidak menyimpan API key, password, atau data sensitif. */
 import {state,replace,snapshot,defaults,sanitize,VERSION} from './settings.js';
-const KEY='kantor-angen-ai.v7.settings',META='kantor-angen-ai.v7.saved';
+const KEY='kantor-angen-ai.v7.settings',META='kantor-angen-ai.v7.saved'; // kunci tetap agar pengaturan V7 terbawa
 let timer=null,lastSaved=null;const subs=new Set();
 export const onSaved=f=>subs.add(f);
 const safe=(f,d)=>{try{return f()}catch(e){return d}};
@@ -14,6 +14,7 @@ export function save(){
 export function load(){
  const raw=safe(()=>localStorage.getItem(KEY),null);if(!raw)return false;
  let d;try{d=JSON.parse(raw)}catch(e){return false}
+ if(!d.version||d.version<8){if(d.sim){delete d.sim.convMin;delete d.sim.convMax}} // V8: ritme percakapan baru
  replace(d);lastSaved=safe(()=>localStorage.getItem(META),null);return true;
 }
 export const getLastSaved=()=>lastSaved||safe(()=>localStorage.getItem(META),null);

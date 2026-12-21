@@ -1,5 +1,5 @@
 /* settings.js – konfigurasi simulasi (default + state aktif). Tidak berisi data sensitif. */
-export const VERSION=7;
+export const VERSION=8;
 const DEFAULTS={
  version:VERSION,
  mode:'day',            // day | night
@@ -8,7 +8,7 @@ const DEFAULTS={
  autoTour:true,
  viewPref:'auto',       // auto | mobile | desktop
  panels:{drawer:false,tab:'dashboard',info:'peek',dashboard:true,feed:true},
- sim:{secPerMin:4,maxAway:4,maxConv:2,convMin:3.5,convMax:7,smoking:true,bubbles:true,nameTags:false,crossDivision:true,autoSave:true},
+ sim:{secPerMin:4,maxAway:4,maxConv:2,convMin:6,convMax:13,smoking:true,bubbles:true,nameTags:false,crossDivision:true,autoSave:true,events:true,eventRate:1,vehicles:true,autoUpdate:false},
  schedule:{start:'08:00',rest1:'09:30',lunch:'12:00',rest2:'15:00',ashar:'15:15',end:'17:00',toiletMin:1,toiletMax:2,jitter:4},
  chars:{} // per id: {ibadah,smoker,stagger}
 };
@@ -28,7 +28,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function validate(s){ // batasi nilai ke rentang aman
  s.speed=[1,2,4].includes(s.speed)?s.speed:1;s.mode=s.mode==='night'?'night':'day';s.camMode=s.camMode==='free'?'free':'tour';
  s.viewPref=['auto','mobile','desktop'].includes(s.viewPref)?s.viewPref:'auto';
- const q=s.sim;q.secPerMin=clamp(q.secPerMin,.5,10);q.maxAway=clamp(Math.round(q.maxAway),1,6);q.maxConv=clamp(Math.round(q.maxConv),1,3);
+ const q=s.sim;q.eventRate=clamp(q.eventRate,.3,3);q.secPerMin=clamp(q.secPerMin,.5,10);q.maxAway=clamp(Math.round(q.maxAway),1,6);q.maxConv=clamp(Math.round(q.maxConv),1,3);
  q.convMin=clamp(q.convMin,2,20);q.convMax=clamp(q.convMax,q.convMin,40);
  for(const k of ['start','rest1','lunch','rest2','ashar','end'])if(parseT(s.schedule[k])===null)s.schedule[k]=DEFAULTS.schedule[k];
  if(parseT(s.schedule.end)<=parseT(s.schedule.start)+120){s.schedule.start='08:00';s.schedule.end='17:00'}

@@ -5,12 +5,12 @@ import {state,parseT,fmtT} from './settings.js';
 import {SPOTS} from './layout.js';
 
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
-const POOLS={toilet:SPOTS.toilet,pray:SPOTS.pray,eat:SPOTS.eat,smoke:SPOTS.smoke,visit:SPOTS.visit,patrol:['*']};
+const POOLS={toilet:SPOTS.toilet,pray:SPOTS.pray,eat:SPOTS.eat,smoke:SPOTS.smoke,visit:SPOTS.visit,patrol:['*'],search:SPOTS.search,panel:SPOTS.panel,tq:SPOTS.tq};
 export class Scheduler{
- constructor(){this.chars=[];this.log=[];this.used={};this.subs=new Set();this.acc=0;this.gap=0;this.hooks={};this.day=1;this.t=parseT(state.schedule.start);this.skipped=0}
+ constructor(){this.chars=[];this.log=[];this.used={};this.tq=[];this.subs=new Set();this.acc=0;this.gap=0;this.hooks={};this.day=1;this.t=parseT(state.schedule.start);this.skipped=0}
  on(f){this.subs.add(f)}
  attach(chars,hooks){this.chars=chars;this.hooks=hooks;this.reset()}
- reset(){this.t=parseT(state.schedule.start);this.day=1;this.used={};this.log.length=0;this.chars.forEach(c=>{c.task=null;c.history=[];this.plan(c);c.nextWork=this.t+c.r.stagger*.5+rnd(2,10);c.started=false});this.emit({kind:'sys',text:'Simulasi dimulai (data dummy).'},true)}
+ reset(){this.t=parseT(state.schedule.start);this.day=1;this.used={};this.tq=[];this.log.length=0;this.chars.forEach(c=>{c.task=null;c.history=[];this.plan(c);c.nextWork=this.t+c.r.stagger*.5+rnd(2,10);c.started=false});this.emit({kind:'sys',text:'Simulasi dimulai (data dummy).'},true)}
  clock(){return fmtT(this.t)}
  /* ---------- sumber daya ---------- */
  acquire(res,want){const pool=POOLS[res];if(!pool)return null;const u=this.used[res]=this.used[res]||{};
@@ -34,9 +34,12 @@ export class Scheduler{
   if(id==='SEC-03'){const via=[['DW1',4,'memeriksa area depan kasir'],['SM2',3,'memeriksa area teras luar']];for(let t=st+34;t<en-30;t+=45+rnd(-4,4))add('patrol',t,{via,exp:25});for(let t=st+55;t<en-30;t+=70+rnd(-6,6))add('coord',t,{via:[['SO1',ri(4,6),'berkoordinasi dengan petugas pos']],exp:20})}
   P.sort((a,b)=>a.t-b.t);P.forEach(p=>{if(p.t<this.t-1)p.done=true});c.plan=P;
  }
- /* kendaraan masuk -> Security 03 membantu pemeriksaan */
- vehicle(kind){const c=this.chars.find(x=>x.r.id==='SEC-03');this.emit({kind:'sys',text:`${kind==='truck'?'Truk':'Van'} simulasi masuk ke area gerbang.`});
-  if(c&&!c.plan.some(p=>p.k==='inspect'&&!p.done))c.plan.push({k:'inspect',t:this.t,pri:ACT.inspect.pri,done:false,exp:9,via:[['G',7,'memeriksa kendaraan']]})}
+ /* kendaraan masuk -> Security 03 membantu pemeriksaan. until() dipanggil pengendali kunjungan agar petugas menunggu sampai pemeriksaan selesai. */
+ vehicle(label,until){const c=this.chars.find(x=>x.r.id==='SEC-03');this.emit({kind:'sys',text:`${label} masuk ke area gerbang.`});
+  if(c&&!c.plan.some(p=>p.k==='inspect'&&!p.done)){c.plan.push({k:'inspect',t:this.t,pri:ACT.inspect.pri,done:false,exp:10,via:[['G',120,'memeriksa kendaraan',until]]});return c}return c||null}
+ /* tugas paksa dari pengendali kejadian (cek panel listrik, cari berkas, dst.) */
+ assign(c,k,x={}){if(!c||!ACT[k])return null;const p={k,t:this.t,pri:ACT[k].pri,done:false,exp:x.exp||30,...x};c.plan.push(p);return p}
+ busy(c){return !!c.task||!c.ready}
  /* ---------- log ---------- */
  emit(e,silent){e.min=this.t;e.time=fmtT(this.t);e.day=this.day;this.log.unshift(e);if(this.log.length>400)this.log.pop();if(e.id){const c=this.chars.find(x=>x.r.id===e.id);if(c){c.history.unshift({time:e.time,text:e.text,kind:e.kind});if(c.history.length>60)c.history.pop()}}if(!silent)this.subs.forEach(f=>f(e))}
  say(c,text,kind='act'){this.emit({kind,id:c.r.id,nick:c.r.nick,div:c.r.div,text:`${c.r.nick} ${text}.`})}
@@ -54,7 +57,7 @@ export class Scheduler{
     if(this.t-p.t>(p.exp||(p.k==='eat'||p.k==='ibadah'?90:60))){p.done=true;this.skipped++;continue}
     if(this.start(c,p)){go=true;break}
    }
-   if(!go&&this.t>=c.nextWork){c.nextWork=this.t+rnd(18,40);const w=WORKLOG[c.r.div];this.say(c,pick(w))}
+   if(!go&&this.t>=c.nextWork){c.nextWork=this.t+rnd(18,40);if(!c.pcBad){const w=WORKLOG[c.r.div];this.say(c,pick(w))}}
   }
  }
  start(c,p){
@@ -63,7 +66,15 @@ export class Scheduler{
   if(a.brk){if(this.away()>=state.sim.maxAway)return false;if(sec&&this.chars.some(o=>o!==c&&o.r.div==='security'&&o.task&&(ACT[o.task.k].brk)))return false;
    if(c.r.id==='SEC-01'&&this.chars.some(o=>o.r.id!=='SEC-01'&&o.r.div==='security'&&!o.ready&&!o.task))return false}
   if(p.k==='visit'){const tgt=this.chars.find(o=>o.seatNode&&o.visitSpot===p.spot);if(!tgt||!tgt.ready||tgt.task)return false}
-  let spot=null;if(a.res){spot=this.acquire(a.res,p.spot);if(!spot)return false}
+  let spot=null;
+  if(a.res){spot=this.acquire(a.res,p.spot);
+   if(!spot&&p.k==='toilet'){ // toilet terisi: antre di depan pintu (maks. 2 orang), giliran berurutan
+    const q=this.tq.length<2?this.acquire('tq'):null;if(!q)return false;
+    this.tq.push(c);p.q=q;p.spot=null;const dur=rnd(a.dur[0],a.dur[1])*state.sim.secPerMin;
+    p.via=[[q,240,'mengantre toilet',()=>{if(this.tq[0]!==c)return false;const s=this.acquire('toilet');if(!s)return false;this.release('tq',q);this.tq.shift();p.spot=s;return true}],['TI',dur,null]];
+    this.emit({kind:'sys',text:`Antrean toilet: ${c.r.nick} menunggu giliran.`});
+    p.done=true;c.task=p;this.gap=1.8;this.say(c,a.go,'move');if(this.hooks.start)this.hooks.start(c,p,null);return true}
+   if(!spot)return false}
   p.done=true;p.spot=spot;
   if(!p.via)p.via=[[spot,rnd(a.dur[0],a.dur[1])*state.sim.secPerMin,null]];
   c.task=p;this.gap=1.8;

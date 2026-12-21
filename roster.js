@@ -6,7 +6,8 @@ export const DIVISIONS={
  kasir:{key:'kasir',name:'Tim Kasir dan Biaya',room:6,color:'#ffd166',topicsMin:25},
  security:{key:'security',name:'Security',room:7,color:'#5df0a0',topicsMin:15}};
 
-const E=(id,nick,div,role,fem,o)=>({id,nick,div,role,fem,seated:true,ibadah:true,smoker:false,stagger:0,status:'Aktif',...o});
+const CALL={Budi:'Pak Budi',Andi:'Mas Andi',Rudi:'Mas Rudi',Siti:'Mbak Siti',Hadi:'Mas Hadi',Rina:'Bu Rina',Sari:'Mbak Sari',Putri:'Mbak Putri',Ayu:'Mbak Ayu','Pak Joko':'Pak Joko',Agus:'Pak Agus',Hendra:'Pak Hendra'}; // sapaan natural antarkaryawan
+const E=(id,nick,div,role,fem,o)=>({id,nick,call:CALL[nick]||nick,div,role,fem,seated:true,ibadah:true,smoker:false,stagger:0,status:'Aktif',...o});
 export const ROSTER=[
  E('SND-01','Budi','snd','Koordinator Data Pengiriman',false,{worker:0,resp:['Memeriksa data pengiriman','Menyusun rekap ritase harian','Koordinasi jadwal dengan driver'],main:'Memeriksa data pengiriman',extra:['Membaca laporan harian','Mengambil dokumen surat jalan'],stagger:0}),
  E('SND-02','Andi','snd','Staf Surat Jalan dan Dokumen',false,{worker:1,resp:['Mengelola surat jalan','Mencocokkan dokumen pengiriman','Memeriksa data kendaraan'],main:'Memeriksa surat jalan',extra:['Mengarsipkan dokumen pengiriman','Membaca laporan ritase'],stagger:5,smoker:true}),

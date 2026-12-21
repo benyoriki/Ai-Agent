@@ -21,7 +21,7 @@ export const WALLS=[
  ...sx(10,0,20.5),...sx(10,26,40),...sx(7,1.2,4),...sx(7,4,8.8),...sx(7,10,14.7),
  ...sz(22.5,0,3.5),...sx(3.5,22.5,26,[[23.3,24.5]]),
  ...sx(13,41,46,[],2.6),...sz(41,13,18,[],2.6),...sz(46,13,18,[],2.6),...sx(18,41,46,[[42.3,44.7]],1.2),
- ...sz(GX,14,19.2,[],1.8),...sz(GX,28.8,34,[],1.8),...sx(18.9,50,110,[],1.1)];
+ ...sz(GX,14,19.2,[],1.8),...sz(GX,28.8,34,[],1.8),...sx(18.9,50,126,[],1.1)];
 export const DESKS=[[5,1.6,1.5],[7,1.6,1.5],[9,1.6,1.5],[11.5,1.6,1.5],[14.5,1.6,1.5],[30.5,1.6,1.5],[34,1.6,1.5],[37.5,1.6,1.5],[43.5,13.9,1.4]];
 export const SEATS=[[5,2.7],[7,2.7],[9,2.7],[11.5,2.7],[14.5,2.7],[30.5,2.7],[34,2.7],[37.5,2.7],[43.5,15]];
 export const PLANTS=[[4.6,9.3],[15.4,9.3],[17,9.3],[28.7,.7],[39.4,9.3]];
@@ -45,13 +45,29 @@ export const NODES={
  D_SND:[9.4,8.5],D_ADM:[15.35,8.5],C3:[20,8.5],TW:[21.5,8.2],TS:[20.5,7.2],TM:[23,7.2],TE:[24.8,8.9],TD:[23.9,5],TI:[23.9,2.3],TG:[23,9.6],
  EA:[18.8,6.4],EB:[19.8,5.4],EC:[21.2,5.4],ED:[17.8,5.2],EE:[22.4,5.6],
  K27:[27,9],K:[29.4,9],KR:[29.4,5.4],A2:[33.2,5.4],AR:[34.5,5.4],A3:[36.7,5.4],AH:[34.5,6.5],V1:[29.7,3.4],V2:[33.2,3.4],V3:[36.7,3.4],
- SO1:[44.1,15],SO2:[44.1,18.7],SO3:[40.5,18.7],DKM:[40.5,16.2],H2:[39.6,12.6],SO4:[40.5,11.6],DKF:[44,11.6],H3:[44,12.4],B:[47,18.7],C:[47,11.6],G:[49,20.3],
- DW1:[32,11.6],DW2:[23,11.6],SM1:[21,11.6],SM2:[25,11.6]};
+ SO1:[44.1,15],SO2:[44.1,18.7],SO3:[40.5,18.7],DKM:[40.5,16.2],H2:[39.6,12.6],SO4:[40.5,11.6],DKF:[44,11.6],H3:[44,12.4],B:[47,18.7],C:[47,11.6],G:[49.4,20.2],
+ DW1:[32,11.6],DW2:[23,11.6],SM1:[21,11.6],SM2:[25,11.6],
+ /* V8: panel listrik, lemari arsip, antrean toilet, ruang tamu SND/Admin, titik turun pengemudi */
+ PNL:[32,10.9],AR1:[18.6,1.7],Q1:[24.9,4.4],Q2:[24.9,5.6],
+ RS1:[9.4,5.4],RS2:[5,5.4],VSND:[5,3.7],RS3:[15.35,5.4],RS4:[11.5,5.4],VADM:[11.5,3.7],
+ DRV_T:[28.7,26.6],DRV_V:[39.45,26.1]};
 export const EDGES=[['MC','MD'],['MD','MZ1'],['MZ1','MZ2'],['MZ2','MZ3'],['MZ1','S1'],['MZ2','S2'],['MZ3','S3'],['MC','D_SND'],['D_SND','D_ADM'],['D_ADM','C3'],['C3','TW'],['C3','TS'],['TW','TS'],['TW','TM'],['TS','TM'],
  ['TM','TD'],['TD','TI'],['TM','TE'],['TM','TG'],['TS','EA'],['TS','EB'],['TS','EC'],['TS','ED'],['TS','EE'],['TE','K27'],['K27','K'],['K','KR'],['KR','V1'],['KR','A2'],['A2','V2'],['A2','AR'],['AR','AH'],['AR','A3'],['A3','V3'],
- ['SO1','SO2'],['SO2','SO3'],['SO2','B'],['B','C'],['B','G'],['C','DKF'],['DKF','SO4'],['DKF','H3'],['SO3','DKM'],['DKM','SO4'],['SO4','H2'],['SO4','DW1'],['DW1','DW2'],['DW2','SM1'],['DW2','SM2'],['DW2','TG'],['TG','TM']];
-export const SPOTS={pray:['S1','S2','S3'],eat:['EA','EB','EC','ED','EE'],toilet:['TI'],smoke:['SM1','SM2'],visit:['V1','V2','V3']};
+ ['SO1','SO2'],['SO2','SO3'],['SO2','B'],['B','C'],['B','G'],['C','DKF'],['DKF','SO4'],['DKF','H3'],['SO3','DKM'],['DKM','SO4'],['SO4','H2'],['SO4','DW1'],['DW1','DW2'],['DW2','SM1'],['DW2','SM2'],['DW2','TG'],['TG','TM'],
+ ['DW1','PNL'],['ED','AR1'],['TD','Q1'],['Q1','Q2'],['Q2','TE'],
+ ['D_SND','RS1'],['RS1','RS2'],['RS2','VSND'],['D_ADM','RS3'],['RS3','RS4'],['RS4','VADM'],
+ ['DRV_T','SO3'],['DRV_V','SO3']];
+export const SPOTS={pray:['S1','S2','S3'],eat:['EA','EB','EC','ED','EE'],toilet:['TI'],smoke:['SM1','SM2'],visit:['V1','V2','V3'],search:['AR1'],panel:['PNL'],tq:['Q1','Q2']};
 export const RACK=[34.5,7.5]; // rak berkas (bukan komputer) untuk karyawan kasir ke-4
+export const ARCHIVE=[18.6,.45]; // lemari arsip di dinding belakang teras
+export const PANEL=[32,10.22]; // panel listrik di dinding depan area kasir
+/* V8: jalan masuk, area parkir, pos pemeriksaan (murni data; dipakai render, vehicles.js, dan audit) */
+export const ROAD={x1:44,x2:126,z1:19,z2:29};
+export const LOT={x1:0,x2:44,z1:19,z2:33.5};
+export const LANE={in:22.2,out:25.8,spawn:124};
+export const BAYS={truck:{x:27,z:29,R:5,Rout:4,lane:24.4},van:{x:38,z:28,R:4,Rout:3,lane:24.2}};
+export const CHECK={truck:51.8,van:51.3,barrier:{x:47,z:19.6,len:4.8}};
+export const DOOR={truck:[28.7,26.6],van:[39.45,26.1]}; // rak berkas (bukan komputer) untuk karyawan kasir ke-4
 export const pt=n=>NODES[n];
 const ADJ={};EDGES.forEach(([a,b])=>{const d=Math.hypot(NODES[a][0]-NODES[b][0],NODES[a][1]-NODES[b][1]);(ADJ[a]=ADJ[a]||[]).push([b,d]);(ADJ[b]=ADJ[b]||[]).push([a,d])});
 export function graphRoute(a,b){ // Dijkstra
@@ -66,6 +82,7 @@ export function seatExit(w,i){const p=workerPaths(w,i).out.slice(0,4);return{pts
 /* ---------- audit tabrakan jalur ---------- */
 const R=.22;
 const boxes=()=>[
+ [ARCHIVE[0]-.45,ARCHIVE[1]-.25,ARCHIVE[0]+.45,ARCHIVE[1]+.25,'arsip'],
  ...WALLS.map(w=>[Math.min(w[0],w[2])-.125,Math.min(w[1],w[3])-.125,Math.max(w[0],w[2])+.125,Math.max(w[1],w[3])+.125,'dinding']),
  ...DESKS.map(([x,z,w],i)=>[x-w/2,z-.4,x+w/2,z+.4,'meja'+i]),
  ...SEATS.map(([x,z],i)=>[x-.25,z-.2,x+.25,z+.34,'kursi'+i]),

@@ -1,0 +1,9 @@
+{
+ "version": "8.0",
+ "notes": [
+  "Sistem update otomatis (versi baru terdeteksi sendiri)",
+  "Loading screen flowchart 10 detik",
+  "Skenario kendaraan: gerbang, pos Security, parkir, cek berkas SND & Admin",
+  "Percakapan lebih natural + kejadian kantor (mati listrik, internet, komputer lemot Windows 7, antrean toilet, cari berkas)"
+ ]
+}

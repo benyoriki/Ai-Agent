@@ -10,9 +10,13 @@ export const ACT={
  visit:{label:'Memeriksa dokumen di meja rekan',pri:5,res:'visit',dur:[4,6],pose:'talk',go:'membawa berkas ke meja rekan',back:'kembali ke posisi pemeriksaan dokumen'},
  patrol:{label:'Patroli area',pri:5,res:'patrol',pose:'look',go:'memulai patroli area',back:'kembali ke pos setelah patroli'},
  inspect:{label:'Pemeriksaan kendaraan',pri:5,res:'patrol',pose:'look',go:'memeriksa kendaraan di gerbang',back:'kembali ke pos setelah pemeriksaan'},
- coord:{label:'Koordinasi dengan petugas pos',pri:5,pose:'talk',dur:[3,5],go:'berkoordinasi dengan petugas pos',back:'kembali ke area jaga'}
+ coord:{label:'Koordinasi dengan petugas pos',pri:5,pose:'talk',dur:[3,5],go:'berkoordinasi dengan petugas pos',back:'kembali ke area jaga'},
+ /* V8 */
+ search:{label:'Mencari berkas di lemari arsip',pri:4.5,res:'search',dur:[5,7],pose:'doc',go:'mencari berkas di lemari arsip',back:'kembali ke meja membawa berkas'},
+ panel:{label:'Memeriksa panel listrik',pri:0,res:'panel',dur:[5,6],pose:'fix',go:'memeriksa panel listrik',back:'kembali setelah memeriksa panel listrik'},
+ phone:{label:'Menelepon',pri:4.4,pose:'phone',dur:[3,4],go:'keluar menelepon',back:'selesai menelepon'}
 };
-export const RES_CAP=(s)=>({toilet:1,pray:3,eat:5,smoke:2,visit:3,patrol:1}); // kapasitas = jumlah spot di layout.js; patroli 1 petugas
+export const RES_CAP=(s)=>({toilet:1,pray:3,eat:5,smoke:2,visit:3,patrol:1,search:1,panel:1,tq:2}); // kapasitas = jumlah spot di layout.js; patroli 1 petugas
 /* verba aktivitas kerja (log) per divisi */
 export const WORKLOG={
  snd:['memeriksa data pengiriman','memeriksa surat jalan','memperbarui data ritase','mencocokkan data kendaraan','menyusun laporan harian','memeriksa dokumen pengiriman'],
