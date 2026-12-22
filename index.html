@@ -29,7 +29,7 @@ html,body{height:100%;margin:0;background:#07122b}
 .nd.act .ring{animation:rg 1.1s infinite}@keyframes rg{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.35)}}
 .ed{fill:none;stroke:rgba(120,160,255,.22);stroke-width:2.2}.ed.on{stroke:#3de0ff}.ed.ok{stroke:#3df08a;opacity:.85}.ed.dim{stroke:rgba(120,160,255,.12);stroke-dasharray:4 5}
 .lb{fill:#9fb6dd;font-size:11px;font-weight:700;text-anchor:middle}.lb.y{fill:#3df08a}
-.pk{fill:#fff}
+.pk{fill:#3de0ff}
 #splash .cap{min-height:18px;color:#cfe0ff;font-size:12.5px;text-align:center}
 #splash .bar{width:min(420px,78vw);height:6px;border-radius:9px;background:#1b2f5c;overflow:hidden}#splash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7bff,#3de0ff)}
 #splash .pp{font-variant-numeric:tabular-nums;font-size:12px;color:var(--mu)}
@@ -56,6 +56,9 @@ html,body{height:100%;margin:0;background:#07122b}
 .ch.a rect{stroke:#3de0ff}.ch.a text{fill:#3de0ff}.ch.d rect{stroke:#3df08a;fill:rgba(18,78,70,.5)}.ch.d text{fill:#3df08a}.ch.x rect{stroke:#ffd166;fill:rgba(110,80,10,.55)}.ch.x text{fill:#ffd166}
 @media(prefers-reduced-motion:reduce){.fe.on,.fn.a .ring{animation:none}}
 
+.fn .pin{stroke:#34508f;stroke-width:1.5}.fn .led{fill:#2f7bff}.fn.a .led{fill:#3de0ff}.fn.d .led{fill:#3df08a}.fn.x .led{fill:#ffd166}.fn.f .led{fill:#ff5d6e}
+.fn.w{opacity:.65}.fn.w .ss{fill:#6ea2ff}.fn.i rect{stroke:#3de0ff}.fn.f rect{stroke:#ff5d6e;fill:#3a1620}.fn.f .ss{fill:#ff8a98}
+.fn rect:not(.ring){fill:#0b1b3f}.fn.a rect:not(.ring){fill:#16468f}.fn.d rect:not(.ring){fill:#0e3b3c}.ch rect{fill:#0b1b3f}
 </style>
 <script>
 /* ===== Bootloader V9: splash flowchart 10 detik + pemuat versi otomatis ===== */
@@ -68,16 +71,16 @@ var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}
 var $=function(s){return document.querySelector(s)};
 /* ---------- flowchart V10: 18 tahap, ±30 detik, tiap tahap dikunci oleh sinyal NYATA dari aplikasi ---------- */
 var STG=[['boot','BOOT SYSTEM','Inisialisasi mesin simulasi',1.2],['ai','AI CORE INITIALIZATION','Mengaktifkan inti sistem AI',1.4],['ver','VERSION CHECK','Memeriksa versi aplikasi',1.8],['cfg','CONFIGURATION ENGINE','Memuat pengaturan pengguna',1.4],['db','DATABASE INITIALIZATION','Memuat data simulasi lokal',1.6],['env','3D ENVIRONMENT ENGINE','Bangunan, jalan, parkiran',2.0],['arch','OFFICE ARCHITECTURE','Ruangan sesuai denah asli',1.8],['chars','CHARACTER GENERATOR','12 karyawan, 2 OB, 1 kucing',2.0],['behav','HUMAN BEHAVIOR ENGINE','Perilaku dan rutinitas',1.8],['talk','CONVERSATION ENGINE','Sistem percakapan',1.8],['orch','TASK ORCHESTRATOR','Pekerjaan dan prioritas',1.6],['veh','VEHICLE & DOCUMENT QUEUE','Kendaraan dan antrean dokumen',1.8],['evt','EVENT SIMULATION ENGINE','Kejadian kantor',1.6],['light','LIGHTING & ENVIRONMENT','Siang, malam, pencahayaan',1.4],['cam','CAMERA ENGINE','Kamera dan animasi',1.4],['dash','DASHBOARD ENGINE','Statistik dan kontrol',1.2],['diag','FINAL SYSTEM DIAGNOSTIC','Pemeriksaan seluruh komponen',2.4],['ready','KANTOR AI ANGET READY','Dashboard siap digunakan',1.8]];
-var CHIPS=[['pw','LISTRIK'],['net','INTERNET'],['ac','AC'],['pc','KOMPUTER'],['chr','KARAKTER'],['veh','KENDARAAN']];
+var CHIPS=[['pw','ELECTRICAL SYSTEM'],['net','NETWORK CONNECTIVITY'],['ac','AIR CONDITIONING'],['pc','COMPUTER NETWORK'],['chr','CHARACTER STATUS'],['veh','VEHICLE SYSTEM'],['env','OFFICE ENVIRONMENT'],['db','DATABASE INTEGRITY']];
 var TOTAL=STG.reduce(function(a,s){return a+s[3]},0);
 var NS='http://www.w3.org/2000/svg',svg,nodes={},edges=[],chips={},geo,pk;
 var cur=0,stT0=null,doneT=[],state=[],why={},diagRes=null,shownP=0,lastCap='',skipF=1,flags={boot:1},warnAt=null;
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function wrap(s){if(s.length<=15)return[s];var w=s.split(' '),best=null,bd=1e9;for(var i=1;i<w.length;i++){var a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),d=Math.abs(a.length-b.length);if(d<bd){bd=d;best=[a,b]}}return best||[s]}
 function build(){
- var box=$('#flow');box.innerHTML='';var port=innerWidth/innerHeight<.95,cols=port?2:6,rows=Math.ceil(18/cols);
- var nw=port?188:150,nh=port?58:70,gx=20,gy=port?10:34,padX=14,padY=10;
- var W=padX*2+cols*nw+(cols-1)*gx,gridH=rows*nh+(rows-1)*gy,chipY=padY+gridH+(port?40:46),chipH=port?30:30,H=chipY+(port?2*(chipH+8):chipH)+padY;
+ var box=$('#flow');box.innerHTML='';var port=innerWidth/innerHeight<.95,cols=port?2:6,cc=port?2:4,cr=Math.ceil(CHIPS.length/cc),rows=Math.ceil(18/cols);
+ var nw=port?188:150,nh=port?44:70,gx=20,gy=port?10:34,padX=14,padY=10;
+ var W=padX*2+cols*nw+(cols-1)*gx,gridH=rows*nh+(rows-1)*gy,chipY=padY+gridH+(port?40:46),chipH=port?26:30,H=chipY+cr*(chipH+12)+padY;
  geo={port:port,W:W,H:H};
  svg=el('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});box.appendChild(svg);
  var defs=el('defs',{},svg),gl=el('filter',{id:'gl',x:'-30%',y:'-30%',width:'160%',height:'160%'},defs);el('feGaussianBlur',{stdDeviation:2.6,result:'b'},gl);var mg=el('feMerge',{},gl);el('feMergeNode',{in:'b'},mg);el('feMergeNode',{in:'SourceGraphic'},mg);
@@ -90,25 +93,38 @@ function build(){
  // cabang diagnostik: node 17 -> bus -> 6 chip -> node 18
  var busY=chipY-16,n17=P[16],n18=P[17],x17=n17.x+nw/2,x18=n18.x+nw/2;
  el('path',{d:'M'+x17+' '+(n17.y+nh)+' L'+x17+' '+busY+' L'+x18+' '+busY+' L'+x18+' '+(n18.y+nh),class:'fe br'},eg);
- var cw=port?(W-padX*2-16)/3:(W-padX*2-5*10)/6;chips={};
- CHIPS.forEach(function(ch,k){var cx=port?padX+(k%3)*(cw+8):padX+k*(cw+10),cy=port?chipY+Math.floor(k/3)*(chipH+8):chipY;
-  var g=el('g',{class:'ch w'},svg);el('rect',{x:cx,y:cy,width:cw,height:chipH,rx:9},g);var t=el('text',{x:cx+cw/2,y:cy+chipH/2+4,'font-size':port?11:11.5},g);t.textContent=ch[1];
-  el('path',{d:'M'+(cx+cw/2)+' '+cy+' L'+(cx+cw/2)+' '+busY,class:'fe stub'},eg);chips[ch[0]]={g:g,t:t,label:ch[1]}});
+ var cw=(W-padX*2-(cc-1)*14)/cc,mx=W/2,rowY=function(r){return chipY+r*(chipH+12)};chips={};
+ el('path',{d:'M'+mx+' '+busY+' L'+mx+' '+(rowY(cr-1)-6),class:'fe br'},eg);
+ for(var q=0;q<cr;q++)el('path',{d:'M'+(padX+cw/2)+' '+(rowY(q)-6)+' H'+(W-padX-cw/2),class:'fe br'},eg);
+ CHIPS.forEach(function(ch,k){var cx=padX+(k%cc)*(cw+14),cy=rowY(Math.floor(k/cc));
+  el('path',{d:'M'+(cx+cw/2)+' '+(cy-6)+' V'+cy,class:'fe stub'},eg);
+  var g=el('g',{class:'ch w'},svg);el('rect',{x:cx,y:cy,width:cw,height:chipH,rx:4},g);var t=el('text',{x:cx+cw/2,y:cy+chipH/2+4,'font-size':port?10.5:11},g);t.textContent=ch[1];chips[ch[0]]={g:g,t:t,label:ch[1]}});
  nodes={};
- STG.forEach(function(s,i){var p=P[i],g=el('g',{class:'fn w'},svg);el('rect',{x:p.x,y:p.y,width:nw,height:nh,rx:12},g);el('rect',{x:p.x,y:p.y,width:nw,height:nh,rx:12,class:'ring'},g);
+ STG.forEach(function(s,i){var p=P[i],g=el('g',{class:'fn w'},svg);var pins='';for(var y=p.y+10;y<p.y+nh-6;y+=9)pins+='M'+(p.x-5)+' '+y+'h5M'+(p.x+nw)+' '+y+'h5';el('path',{d:pins,class:'pin'},g);el('rect',{x:p.x,y:p.y,width:nw,height:nh,rx:4},g);el('circle',{cx:p.x+nw-9,cy:p.y+9,r:3,class:'led'},g);el('rect',{x:p.x,y:p.y,width:nw,height:nh,rx:4,class:'ring'},g);
   var nm=el('text',{x:p.x+9,y:p.y+14,'font-size':10,class:'num'},g);nm.textContent=(i<9?'0':'')+(i+1);
-  var ls=wrap(s[1]),fs=port?12:11.5,base=p.y+(ls.length===2?(port?22:27):(port?30:33));
-  ls.forEach(function(l,j){var t=el('text',{x:p.x+nw/2+6,y:base+j*(fs+2),'font-size':fs,class:'lb'},g);t.textContent=l});
+  var ls=port?[s[1]]:wrap(s[1]),fs=port?10.5:11.5,base=p.y+(port?27:ls.length===2?27:33);
+  ls.forEach(function(l,j){var t=el('text',{x:p.x+nw/2+(port?0:6),y:base+j*(fs+2),'font-size':fs,class:'lb'},g);t.textContent=l});
   var st=el('text',{x:p.x+nw/2,y:p.y+nh-(port?6:8),'font-size':port?10:10,class:'ss'},g);st.textContent='WAITING';
   nodes[i]={g:g,st:st,p:p,nw:nw,nh:nh}});
  pk=el('circle',{r:4.5,class:'pk',cx:-20,cy:-20,filter:'url(#gl)'},svg);
  for(i=0;i<18;i++)paint(i)}
-function paint(i){var n=nodes[i];if(!n)return;var s=state[i]||'w';n.g.setAttribute('class','fn '+s);n.st.textContent=s==='d'?'COMPLETE':s==='a'?'PROCESSING':s==='x'?'WARNING':'WAITING'}
+function paint(i){var n=nodes[i];if(!n)return;var s=state[i]||'w';n.g.setAttribute('class','fn '+s);n.st.textContent={d:'COMPLETE',a:'PROCESSING',x:'WARNING',i:'INITIALIZING',f:'FAILED'}[s]||'WAITING'}
 function setState(i,s){if(state[i]!==s){state[i]=s;paint(i)}}
-/* ---------- partikel latar ---------- */
-var pc,px,pts=[];
-function fxInit(){pc=$('#spfx');if(!pc)return;px=pc.getContext('2d');var n=innerWidth<700?26:55;for(var i=0;i<n;i++)pts.push({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,r:1+Math.random()*1.8,g:Math.random()<.3})}
-function fxDraw(t){if(!px)return;var W=pc.width=pc.clientWidth,H=pc.height=pc.clientHeight;px.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var q=pts[i];q.y-=q.v*.016;if(q.y<0){q.y=1;q.x=Math.random()}px.fillStyle=q.g?'rgba(61,240,138,.55)':'rgba(61,224,255,.5)';px.beginPath();px.arc(q.x*W+Math.sin(t*.0006+i)*8,q.y*H,q.r,0,6.3);px.fill()}}
+/* ---------- latar motherboard PCB ---------- */
+var pc,px,bg,tr=[],lastFx=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fxInit(){pc=$('#spfx');if(!pc)return;px=pc.getContext('2d');var W=pc.width=pc.clientWidth,H=pc.height=pc.clientHeight,sd=11,R=function(){sd=sd*16807%2147483647;return sd/2147483647};
+ bg=document.createElement('canvas');bg.width=W;bg.height=H;var g=bg.getContext('2d'),C=['61,224,255','47,123,255','61,240,138'],G=16,snap=function(v){return Math.round(v/G)*G};tr=[];
+ for(var i=0,n=Math.min(70,Math.round(W*H/15000));i<n;i++){var x=snap(R()*W),y=snap(R()*H),p=[[x,y]],hz=R()<.5,c=C[i%7===0?2:i%2];
+  for(var k=0;k<3;k++){var d=(R()<.5?-1:1)*G*(2+Math.floor(R()*6));if(hz)x+=d;else y+=d;p.push([x,y]);var e=(R()<.5?-G:G);x+=e;y+=Math.abs(e)*(d<0?-1:1);p.push([x,y]);hz=!hz}
+  g.strokeStyle='rgba('+c+',.17)';g.lineWidth=1.3;g.beginPath();p.forEach(function(q,j){g[j?'lineTo':'moveTo'](q[0],q[1])});g.stroke();
+  [p[0],p[p.length-1]].forEach(function(q){g.beginPath();g.arc(q[0],q[1],3,0,6.3);g.stroke()});if(i%5===0)tr.push({p:p,c:c,o:R()})}
+ for(i=0;i<(W<700?4:9);i++){var s=34+Math.floor(R()*3)*12,cx=snap(i%2?W-s-12-R()*W*.12:12+R()*W*.12),cy=snap(R()*(H-s));
+  g.fillStyle='#08152f';g.strokeStyle='rgba(61,224,255,.3)';g.fillRect(cx,cy,s,s);g.strokeRect(cx,cy,s,s);g.strokeRect(cx+8,cy+8,s-16,s-16);
+  for(k=6;k<s;k+=8){g.beginPath();g.moveTo(cx+k,cy-6);g.lineTo(cx+k,cy);g.moveTo(cx+k,cy+s);g.lineTo(cx+k,cy+s+6);g.moveTo(cx-6,cy+k);g.lineTo(cx,cy+k);g.moveTo(cx+s,cy+k);g.lineTo(cx+s+6,cy+k);g.stroke()}}
+ lastFx=0;fxDraw(1e4)}
+function fxDraw(t){if(!px||t-lastFx<33)return;lastFx=t;px.clearRect(0,0,pc.width,pc.height);px.drawImage(bg,0,0);if(still)return;px.lineWidth=2;
+ tr.forEach(function(r){var L=r.p.length-1,u=((t*.00016+r.o)%1)*L,i=Math.floor(u),f=u-i,a=r.p[i],b=r.p[i+1],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,q=Math.max(0,f-.5);
+  px.strokeStyle='rgba('+r.c+',.8)';px.beginPath();px.moveTo(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q);px.lineTo(x,y);px.stroke()})}
 /* ---------- mesin tahap ---------- */
 function flagOK(id){return !!flags[id]}
 function causeOf(id){return why[id]||('modul "'+id+'" tidak merespons')}
@@ -123,6 +139,7 @@ function frame(now){
     if(s[0]==='diag'&&diagRes&&diagRes.some(function(r){return !r.ok})){setState(cur,'x');warnAt=t}else{setState(cur,'d');doneT[cur]=t;cur++;stT0=null}}
    else if(el0>mn+25&&!S.fail){setState(cur,'x');why[s[0]]=why[s[0]]||'waktu habis menunggu modul "'+s[0]+'"';flags[s[0]]=false;S.warn=true}}
   else if(state[cur]==='x'&&s[0]==='diag'&&warnAt!=null&&t-warnAt>3.5){setState(cur,'d');doneT[cur]=t;cur++;stT0=null;warnAt=null}}
+ if(cur<18&&stT0!=null){var id=STG[cur][0],v=(S.fail||flags[id]===false)?'f':state[cur]==='x'?'x':t-stT0<.3?'i':'a';var n=nodes[cur];n.g.setAttribute('class','fn '+v);n.st.textContent={f:'FAILED',x:'WARNING',i:'INITIALIZING',a:'PROCESSING'}[v]}
  var fr=cur<18&&stT0!=null?Math.min(.95,(t-stT0)/(STG[cur][3]*skipF)):0,acc=0;for(var i=0;i<18&&i<cur;i++)acc+=STG[i][3];if(cur<18)acc+=STG[cur][3]*fr;var p=cur>=18?100:Math.min(99,acc/TOTAL*100);shownP=Math.max(shownP,p);
  $('#spbar').style.width=shownP+'%';$('#sppp').textContent=Math.floor(shownP)+'%';
  var cap;if(S.fail)cap='GAGAL: '+S.fail;else if(cur>=18)cap='Dashboard siap!';else{var ss=STG[cur];cap=state[cur]==='x'?'PERINGATAN — '+ss[1]+': '+causeOf(ss[0]):ss[1]+' — '+ss[2]+(ss[0]==='ver'&&S.ver?(S.branch==='yes'?' (versi baru, memuat berkas terbaru)':' (versi terbaru, memakai cache)'):'')+'…'}
@@ -194,11 +211,12 @@ document.addEventListener('DOMContentLoaded',function(){startSplash();boot()});
 <div id="splash"><canvas id="spfx" aria-hidden="true"></canvas><h1>KANTOR <b>AI</b> ANGET</h1><div class="sub">VIRTUAL OFFICE SIMULATION · POWERED BY BENYORIKI</div><div id="flow" aria-label="Diagram alur sistem Kantor AI Anget"></div><div class="cap" id="spcap">Menyalakan sistem…</div><div class="bar"><i id="spbar"></i></div><div class="pp"><span id="sppp">0%</span> · <span id="spstep">Langkah 1 / 11</span></div><button class="retry" id="spretry" type="button">⟳ Coba lagi</button><button class="skip" id="spskip" type="button">Lewati ›</button></div>
 <div id="app">
 <header class="pn">
-  <div class="logo"><span class="mark"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#3de0ff"/></linearGradient></defs><path d="M16 10h9v18l17-18h11L36 29l19 25H43L25 35v19h-9z" fill="url(#kg)"/><path d="M44 10h10v7z" fill="#fff" opacity=".85"/></svg></span><div>KANTOR <b>AI</b> ANGET<small>Virtual Office Simulation</small><small class="pw">Powered by Benyoriki</small></div></div>
+  <div class="logo"><span class="mark"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#3de0ff"/></linearGradient></defs><path d="M16 10h9v18l17-18h11L36 29l19 25H43L25 35v19h-9z" fill="url(#kg)"/><path d="M44 10h10v7z" fill="#fff" opacity=".85"/></svg></span><div>KANTOR <b>AI</b> ANGET<div class="dev">sistem developer <a href="https://benyoriki.com" target="_blank" rel="noopener noreferrer">benyoriki.com</a></div><small>Virtual Office Simulation</small><small class="pw">Powered by Benyoriki</small></div></div>
   <div class="chip"><i></i><span>SIMULATION</span></div>
   <div class="clock hd" title="Jam realtime"><b id="clk">--:--:--</b><small id="dt"></small></div>
   <div class="clock sim" title="Jam simulasi kantor"><b id="sclk">08:00</b><small id="sday">Hari 1</small></div>
-  <div class="stats"><span><b>12+2</b><small>Karyawan+OB</small></span><span><b>1</b><small>Kucing</small></span><span><b>9</b><small>Komputer</small></span><span><b id="stveh">0/0</b><small>Kendaraan/antre</small></span><span><b id="stpow">⚡ ON</b><small>Listrik·Net·AC</small></span><span><b id="stclk">08:00</b><small>Jam kantor</small></span><span class="wide"><b id="actst">-</b><small>Aktivitas</small></span><span><b id="run">RUNNING</b><small>Simulasi</small></span></div>
+  <div class="work" aria-label="Status pekerjaan"><div class="wk run"><h2><i></i>Kerja berjalan</h2><b id="wkOk">-</b><div class="meter"><s id="wkBar"></s></div><p id="wkOkT">Memuat…</p></div><div class="wk ok" id="wkBad"><h2><i></i>Terkendala</h2><b id="wkN">0</b><div class="meter"><s></s></div><p id="wkBadT">Semua lancar</p></div></div>
+  <div class="stats" hidden><span><b>12+2</b><small>Karyawan+OB</small></span><span><b>1</b><small>Kucing</small></span><span><b>9</b><small>Komputer</small></span><span><b id="stveh">0/0</b><small>Kendaraan/antre</small></span><span><b id="stpow">⚡ ON</b><small>Listrik·Net·AC</small></span><span><b id="stclk">08:00</b><small>Jam kantor</small></span><span class="wide"><b id="actst">-</b><small>Aktivitas</small></span><span><b id="run">RUNNING</b><small>Simulasi</small></span></div>
   <div class="seg"><button data-m="day" class="on" title="Mode siang" aria-label="Mode siang">☀<em> Siang</em></button><button data-m="night" title="Mode malam" aria-label="Mode malam">☾<em> Malam</em></button></div>
   <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
 </header>

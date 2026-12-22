@@ -136,3 +136,20 @@ body.m header{padding:5px 8px;gap:5px 8px}
 #side input,#side select{width:100%;margin:0 0 5px;background:#0a1a3a;border:1px solid var(--bd);border-radius:8px;padding:6px 8px;color:var(--tx);font-size:12px}
 .pbar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:3px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--ok))}
 .prd{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:11.5px;margin-bottom:6px}.prd b{color:var(--c)}.prd .pbar{grid-column:1/3}
+
+/* status kerja */
+body .stats[hidden]{display:none!important}
+.logo .dev{font-size:10px;font-weight:600;color:var(--mu);margin:2px 0}.logo .dev a{color:var(--c);text-decoration:underline;text-underline-offset:2px;padding:4px 0}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:auto;width:min(440px,100%)}
+body.m .work{order:5;width:100%;margin:0}
+.wk{--k:#3df08a;min-width:0;display:grid;grid-template-columns:1fr auto;gap:3px 6px;align-items:center;padding:6px 10px;border-radius:4px 12px;border:1px solid color-mix(in srgb,var(--k) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--k) 16%,#0b1736),#0b1736 70%)}
+.wk.warn{--k:#ffd166}.wk.crit{--k:#ff5d6e}
+.wk h2{margin:0;font-size:11px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.wk h2 i{width:7px;height:7px;border-radius:50%;background:var(--k);box-shadow:0 0 8px var(--k)}
+.wk>b{font-size:17px;color:var(--k);font-variant-numeric:tabular-nums}
+.wk .meter{grid-column:1/-1;height:3px;background:#1b2f5c;overflow:hidden;position:relative}
+.wk .meter s{display:block;height:100%;width:100%;background:var(--k);transition:width .5s}
+.wk.run .meter::after,.wk.warn .meter::after,.wk.crit .meter::after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:scan 1.8s linear infinite}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.wk p{grid-column:1/-1;margin:0;font-size:11px;color:#cfe0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.wk .meter::after{animation:none!important}}

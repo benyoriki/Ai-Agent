@@ -56,6 +56,7 @@ export class Events{
   x.setPc=(c,st,on)=>{const s=h.world[st];on?s.add(c.pc):s.delete(c.pc);h.refresh()};
   return x;
  }
+ label(id){return EVENT_LIST[id]?.label||id}
  trigger(id){
   const E=EVENT_LIST[id];if(!E||this.isOn(id))return false;
   if(E.group==='major'&&this.groupOn('major'))return false;
