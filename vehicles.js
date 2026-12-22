@@ -1,12 +1,15 @@
 /* vehicles.js – gerak kendaraan (murni matematika, tanpa Three.js, bisa diuji di Node).
    Jalur dibangun dari garis lurus + busur + perpindahan lajur halus; kendaraan mengikuti jalur dengan profil kecepatan
    (percepatan, pengereman, perlambatan di tikungan) dan arah hadap yang diperhalus. Parkir mundur memakai busur 90°. */
-import {BAYS,LANE,CHECK} from './layout.js';
+import {BAYS,BAYLIST,LANE,CHECK,INSPECT_X,QUEUE} from './layout.js';
 
 const TAU=Math.PI*2;
 export const SPEC={
- truck:{len:7.05,w:2.3,front:2.4,half:[3.8,3.25],wheel:.5,cab:2.4,name:'Truk pengiriman'},
- van:{len:4.52,w:1.8,front:1.9,half:[1.9,2.62],wheel:.38,cab:1.9,name:'Van kurir'}};
+ truck:{len:7.05,w:2.3,front:2.4,half:[3.8,3.25],wheel:.5,cab:2.4,name:'Truk besar',tag:'Truk besar'},
+ truckM:{len:5.7,w:2.1,front:2.0,half:[3.1,2.7],wheel:.44,cab:2.0,name:'Truk sedang',tag:'Truk sedang'},
+ van:{len:4.52,w:1.8,front:1.9,half:[1.9,2.62],wheel:.38,cab:1.9,name:'Mobil operasional',tag:'Mobil operasional'},
+ guest:{len:4.3,w:1.75,front:1.8,half:[1.8,2.5],wheel:.34,cab:1.8,name:'Kendaraan tamu',tag:'Kendaraan tamu'}};
+for(const k in SPEC){SPEC[k].back=SPEC[k].len-SPEC[k].front}
 
 /* ---------- primitif jalur ---------- */
 const line=(a,b,st=.5)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/st)),o=[];for(let i=0;i<=n;i++)o.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);return o};
@@ -54,14 +57,21 @@ export class Vehicle{
  anchor(f,r){const rx=-this.fz,rz=this.fx;return[this.x+this.fx*f+rx*r,this.z+this.fz*f+rz*r]}
 }
 
-/* ---------- jalur satu kunjungan: masuk gerbang -> pos periksa -> parkir mundur -> keluar ---------- */
-export function visitPaths(kind){
- const b=BAYS[kind],lane=LANE.in,xs=b.x-b.R,chk=CHECK[kind];
- const approach=new Path(line([LANE.spawn,lane],[chk,lane]));
- const enter=new Path(line([chk,lane],[xs,lane]));
- const zc=lane+b.R; // pusat busur mundur
- const park=new Path(join(arc([xs,zc],b.R,-Math.PI/2,0),line([b.x,zc],[b.x,b.z])));
- const zo=b.lane+b.Rout; // pusat busur keluar (belok kanan menuju timur)
- const depart=new Path(join(line([b.x,b.z],[b.x,zo]),arc([b.x+b.Rout,zo],b.Rout,Math.PI,1.5*Math.PI),shift([b.x+b.Rout,b.lane],LANE.out,16),line([b.x+b.Rout+16,LANE.out],[LANE.spawn,LANE.out],1)));
- return{approach,enter,park,depart,start:[LANE.spawn,lane],bay:[b.x,b.z],checkX:chk,pre:[xs,lane]};
+/* ---------- jalur satu kunjungan (V9): antre -> pos periksa -> palang -> titik periksa dokumen -> parkir mundur -> keluar ---------- */
+export const slotFront=(kind)=>SPEC[kind].front;                       // jarak pusat->bumper depan
+export const headX=(kind)=>QUEUE.headFront+SPEC[kind].front;           // posisi pusat saat di depan palang (urutan pertama)
+export const inspectX=(kind)=>INSPECT_X-SPEC[kind].back;               // posisi pusat saat diperiksa di dalam palang
+/* posisi antrean ke-i (0 = terdepan) diberikan daftar kendaraan di antrean; tiap kendaraan menjaga jarak dari bumper belakang depannya */
+export function queueSlots(kinds){let x=null;return kinds.map(k=>{const sp=SPEC[k];const c=x===null?headX(k):x+sp.front;x=c+sp.back+QUEUE.gap;return c})}
+export function approachPath(kind,fromX,toX){return new Path(line([fromX,QUEUE.lane],[toX,QUEUE.lane],1))}
+export function visitPaths(kind,bay){
+ bay=bay||BAYLIST.find(b=>b.kinds.includes(kind));
+ const lane=LANE.in,xs=bay.x-bay.R,hx=headX(kind),ix=inspectX(kind);
+ const toInspect=new Path(line([hx,lane],[ix,lane]));
+ const toBay=new Path(line([ix,lane],[xs,lane]));
+ const zc=lane+bay.R; // pusat busur mundur
+ const park=new Path(join(arc([xs,zc],bay.R,-Math.PI/2,0),line([bay.x,zc],[bay.x,bay.z])));
+ const zo=bay.lane+bay.Rout; // pusat busur keluar (belok kanan menuju timur)
+ const depart=new Path(join(line([bay.x,bay.z],[bay.x,zo]),arc([bay.x+bay.Rout,zo],bay.Rout,Math.PI,1.5*Math.PI),shift([bay.x+bay.Rout,bay.lane],LANE.out,16),line([bay.x+bay.Rout+16,LANE.out],[LANE.spawn,LANE.out],1)));
+ return{toInspect,toBay,park,depart,bay,checkX:hx,inspectX:ix,pre:[xs,lane]};
 }

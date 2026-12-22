@@ -5,7 +5,7 @@ import {state,parseT,fmtT} from './settings.js';
 import {SPOTS} from './layout.js';
 
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
-const POOLS={toilet:SPOTS.toilet,pray:SPOTS.pray,eat:SPOTS.eat,smoke:SPOTS.smoke,visit:SPOTS.visit,patrol:['*'],search:SPOTS.search,panel:SPOTS.panel,tq:SPOTS.tq};
+const POOLS={toilet:SPOTS.toilet,pray:SPOTS.pray,eat:SPOTS.eat,smoke:SPOTS.smoke,visit:SPOTS.visit,patrol:['*'],search:SPOTS.search,panel:SPOTS.panel,tq:SPOTS.tq,print:SPOTS.print};
 export class Scheduler{
  constructor(){this.chars=[];this.log=[];this.used={};this.tq=[];this.subs=new Set();this.acc=0;this.gap=0;this.hooks={};this.day=1;this.t=parseT(state.schedule.start);this.skipped=0}
  on(f){this.subs.add(f)}

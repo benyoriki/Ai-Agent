@@ -1,9 +1,11 @@
 {
- "version": "8.0",
+ "version": "9.0",
  "notes": [
-  "Sistem update otomatis (versi baru terdeteksi sendiri)",
-  "Loading screen flowchart 10 detik",
-  "Skenario kendaraan: gerbang, pos Security, parkir, cek berkas SND & Admin",
-  "Percakapan lebih natural + kejadian kantor (mati listrik, internet, komputer lemot Windows 7, antrean toilet, cari berkas)"
+  "KANTOR AI ANGET – Virtual Office Simulation, powered by Benyoriki",
+  "2 petugas OB (Dedi & Wawan) dengan tugas bergantian dan koordinasi",
+  "1 kucing kantor (Mimo) dengan perilaku mandiri",
+  "Sistem antrean kendaraan: gerbang, pemeriksaan, parkir, SND/Admin, keluar",
+  "22 kejadian kantor (listrik, AC, internet, hujan, atap bocor, dll.)",
+  "Dialog baru: OB, kucing, kendaraan/driver, kejadian"
  ]
 }

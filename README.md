@@ -1,36 +1,29 @@
-# KANTOR ANGEN AI – V7 (Professional AI Workforce Office)
-Prototype simulasi lokal (bukan agen AI sungguhan). Three.js via CDN, tanpa backend/API. Semua nama, dialog, dan aktivitas adalah data dummy.
+# KANTOR AI ANGET – V9
+**VIRTUAL OFFICE SIMULATION · POWERED BY BENYORIKI**
 
-## Struktur file (ES Modules, kompatibel GitHub Pages)
-| File | Fungsi |
-|---|---|
-| `index.html`, `style.css` | Tampilan dashboard (PC) dan layout HP |
-| `script.js` | Scene 3D, karakter, gerak, kamera, bubble, tur |
-| `layout.js` | Denah SketchUp (tidak diubah), graf jalur, audit tabrakan |
-| `roster.js` | Identitas 12 karakter (ID, divisi, posisi, tanggung jawab) |
-| `activities.js` | Daftar aktivitas, prioritas, kapasitas area |
-| `scheduler.js` | Jadwal harian, antrean sumber daya, log aktivitas |
-| `dialogues.js`, `dlg_*.js`, `dialogues_common.js` | Mesin & database percakapan per divisi |
-| `settings.js`, `storage.js` | Konfigurasi dan penyimpanan lokal (localStorage) |
-| `ui.js` | Hamburger menu, panel, pengaturan, export/import |
+Simulasi kantor virtual 3D (Three.js, ES Modules) yang berjalan penuh di browser. Semua aktivitas adalah simulasi lokal dengan data dummy: tidak ada AI agent sungguhan, API berbayar, atau backend.
 
-## Menjalankan
-Upload semua file ke repository GitHub → Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
-Uji lokal: `python3 -m http.server` lalu buka `http://localhost:8000` (ES module tidak jalan lewat `file://`).
+## Isi V9 (lanjutan V8)
+- 12 karyawan + 2 petugas OB (Dedi, Wawan) = 14 manusia, 1 kucing kantor (Mimo), 9 komputer, 9 ruangan (denah tidak diubah).
+- OB bekerja berdasarkan kebutuhan (menyapu, mengepel, kaca, sampah, galon, toilet, parkir, stok), tidak pernah mengerjakan tugas yang sama bersamaan, dan bertemu untuk koordinasi.
+- Kucing: jalur sendiri (tidak masuk toilet/jalan kendaraan/menembus dinding), tidur, merawat diri, mendekati orang; suara meong bisa ON/OFF.
+- 22 kejadian kantor (mati listrik, AC, internet, PC lemot/rusak, printer, galon, hujan, atap bocor, dll.) dengan frekuensi dapat diatur.
+- Antrean kendaraan: gerbang → palang → pemeriksaan Security → parkir → SND/Admin → pemeriksaan akhir → keluar.
+- Database dialog diperluas (OB, kucing, driver/kendaraan, kejadian), kontekstual dan tidak berulang.
+- Menu hamburger: Dashboard, Daftar Karyawan, Petugas OB, Kucing Kantor, Ruangan, Aktivitas, Riwayat Percakapan, Kejadian, Antrean Kendaraan, Pengaturan, Kontrol Kamera, Simpan/Export/Import Config, Reset Simulasi.
+- Tata letak PC: header atas, daftar karakter kiri, 3D tengah, detail kanan. HP: header ringkas, 3D dominan, panel bawah (bottom sheet).
 
-## Penyimpanan
-Pengaturan disimpan di **localStorage browser dan perangkat yang sama saja** – tidak ada cloud atau sinkronisasi antarperangkat. Tidak menyimpan API key, password, atau data sensitif. Autosave memakai debounce; tersedia SIMPAN, PULIHKAN, RESET, EXPORT CONFIG, dan IMPORT CONFIG (JSON).
+## Menjalankan di GitHub Pages
+1. Buat repositori baru di GitHub (mis. `kantor-ai-anget`).
+2. Upload **semua isi folder ini** (bukan ZIP-nya) ke root repositori: `index.html`, semua `*.js`, `style.css`, `version.json`, dst.
+3. Buka **Settings → Pages**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu Save.
+4. Tunggu 1–2 menit, buka `https://<username>.github.io/<nama-repo>/`.
+5. Perlu internet saat pertama membuka karena Three.js dimuat dari CDN.
 
-## Audit
-- `node audit.mjs` – uji jalur terhadap dinding, meja, kursi, tanaman, pagar, rak.
-- Di browser: `__audit()` di console (12 karakter, 9 komputer, 9 ruangan, jalur, roster, database dialog).
+Uji lokal: `python3 -m http.server` di folder ini lalu buka `http://localhost:8000` (modul ES tidak jalan lewat `file://`).
 
-## Versi 8.1 — parkiran diperpanjang, kontrol dipindah ke menu hamburger (tab "Kontrol & Kamera"), tombol tangan untuk geser layar, kartu statistik baru
+## Struktur modul baru
+`ob_roster.js`, `ob_activities.js`, `cat.js`, `cat_behavior.js`, `traffic.js`, `models.js`, `event_dialogues.js`, `dlg_ob.js`, `dlg_traffic.js`; diperluas: `events.js`, `visit.js`, `vehicles.js`, `layout.js`, `scenery.js`, `ui.js`. Daftar file untuk auto-updater ada di `DEF_FILES` pada `index.html`.
 
-## Versi 8 — yang baru
-- **Pembaruan otomatis**: saat dibuka, situs menghitung sidik semua berkas (HEAD + ETag) dan memuatnya dengan `?v=`; pengecekan ulang tiap 90 dtk. Banner "Muat ulang sekarang" muncul bila ada versi baru; menu "Pembaruan Situs" punya tombol cek, paksa unduh ulang, dan auto-update. Cukup upload berkas ke GitHub — tanpa langkah tambahan. `version.json` opsional (catatan rilis).
-- **Loading screen** berupa flowchart alur sistem, minimal 10 detik, tombol "Lewati" setelah 4 detik.
-- **Kendaraan tamu** (`vehicles.js`, `visit.js`, `scenery.js`): gerbang → pos Security → parkir mundur → driver cek berkas Tim SND lalu Tim Admin → kembali → keluar gerbang.
-- **Kejadian kantor** (`events.js`, `monitors.js`): listrik padam, internet putus, komputer rusak/BSOD, Windows 7 lemot, antrean toilet, cari berkas, printer macet, galon habis, makan siang, absen sidik jari. Bisa dipicu dari menu "Kejadian & Kendaraan".
-- **Percakapan** dibuat per-scene yang koheren (`dlg_scenes.js`, `dlg_events.js`, `dlg_visit.js`).
-- `node audit.mjs` memeriksa tabrakan jalur dengan dinding/meja.
+## Pengaturan
+Disimpan di localStorage (`kantor-ai-anget.v9.*`), bertahan setelah refresh. Export/Import JSON tersedia di menu.

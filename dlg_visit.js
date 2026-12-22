@@ -19,12 +19,12 @@ D: Siap, Pak. Terima kasih.`,
 G: {salam}, Pak. Mau ke mana?
 D: {salam}, Pak. Mau antar surat jalan ke kantor, bagian SND.
 G: Ada janji sama siapa?
-D: Sama Pak Budi, Pak. Katanya sudah ditunggu.
+D: Sama {B}, Pak. Katanya sudah ditunggu.
 G: Baik, silakan masuk. Parkir di sana, ya.`
 ],
 'visit:snd':[
 `s1
-D: Permisi, Pak Budi. Ini surat jalan pengirimannya.
+D: Permisi, {B}. Ini surat jalan pengirimannya.
 B: Oh iya, Pak. Sebentar ya, saya cocokkan dengan data kita.
 B: Nomor polisinya sesuai. Tapi ada satu lembar yang belum ditandatangani.
 D: Waduh, iya Pak, tadi lupa. Saya tanda tangani sekarang.
@@ -38,7 +38,7 @@ B: Cukup. Lanjut ke Admin ya.`
 ],
 'visit:adm':[
 `a1
-D: Permisi, Mbak Siti. Ini berkas dari bagian SND, tinggal diarsipkan.
+D: Permisi, {S}. Ini berkas dari bagian SND, tinggal diarsipkan.
 S: Oh iya, Pak. Sebentar saya periksa.
 S: Sudah lengkap, tinggal saya stempel.
 D: Makasih, Mbak. Saya pamit dulu ya.`,

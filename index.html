@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0a1a3a">
-<title>KANTOR ANGEN AI – Professional AI Workforce Office (Simulation)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f7bff'/%3E%3Cstop offset='1' stop-color='%233de0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2307122b'/%3E%3Cpath d='M18 12h8v16l16-16h10L34 30l19 22H42L26 34v18h-8z' fill='url(%23g)'/%3E%3C/svg%3E">
+<title>KANTOR AI ANGET – Virtual Office Simulation</title>
+<meta name="description" content="KANTOR AI ANGET – Virtual Office Simulation. Powered by Benyoriki. Simulasi kantor 3D lokal dengan data dummy, bukan agen AI sungguhan.">
+<meta name="application-name" content="KANTOR AI ANGET"><meta name="author" content="Benyoriki"><meta property="og:title" content="KANTOR AI ANGET – Virtual Office Simulation"><meta property="og:description" content="Virtual Office Simulation · Powered by Benyoriki">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -35,20 +38,20 @@ html,body{height:100%;margin:0;background:#07122b}
 @media(prefers-reduced-motion:reduce){.nd.act .ring{animation:none}}
 </style>
 <script>
-/* ===== Bootloader V8: splash flowchart 10 detik + pemuat versi otomatis ===== */
+/* ===== Bootloader V9: splash flowchart 10 detik + pemuat versi otomatis ===== */
 (function(){
 'use strict';
 var DUR=10000,T0=performance.now(),CDN='https://cdn.jsdelivr.net/npm/three@0.160.0/';
-var DEF_FILES=['index.html','style.css','script.js','layout.js','roster.js','activities.js','scheduler.js','settings.js','storage.js','ui.js','dialogues.js','dialogues_common.js','dlg_snd.js','dlg_admin.js','dlg_kasir.js','dlg_security.js','dlg_scenes.js','dlg_events.js','dlg_visit.js','vehicles.js','visit.js','events.js','scenery.js','monitors.js','updater.js'];
+var DEF_FILES=['index.html','style.css','script.js','layout.js','roster.js','activities.js','scheduler.js','settings.js','storage.js','ui.js','dialogues.js','dialogues_common.js','dlg_snd.js','dlg_admin.js','dlg_kasir.js','dlg_security.js','dlg_scenes.js','dlg_events.js','dlg_visit.js','vehicles.js','visit.js','events.js','scenery.js','monitors.js','updater.js','ob_roster.js','ob_activities.js','cat.js','cat_behavior.js','traffic.js','event_dialogues.js','models.js','dlg_ob.js','dlg_traffic.js'];
 var KAA=window.__KAA={build:'dev',files:DEF_FILES.slice(),notes:[],version:'',loadedAt:Date.now(),updated:false,justUpdated:false},S={ver:false,realP:0,ready:false,fail:null,skip:false,branch:'no',closed:false};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var $=function(s){return document.querySelector(s)};
 /* ---------- definisi flowchart ---------- */
 var N=[ // id, jenis, label, sub, step
 ['start','t','MULAI','Nyalakan sistem'],['check','p','Cek Versi Terbaru','version.json · sidik file'],['dec','d','Ada update?',''],['yes','p','Unduh file baru','Muat ulang modul'],['no','p','Pakai cache cepat','Tanpa unduh ulang'],
-['cfg','p','Muat Pengaturan','LocalStorage'],['world','p','Bangun Kantor 3D','Denah · ruang · jalan'],['agents','p','Aktifkan 12 Agen AI','Roster · divisi'],['orch','p','Orkestrator Jadwal AI','Tugas · prioritas · antrean'],
+['cfg','p','Muat Pengaturan','LocalStorage'],['world','p','Bangun Kantor 3D','Denah · ruang · jalan'],['agents','p','Aktifkan 14 Karakter','Roster · divisi · OB · kucing'],['orch','p','Orkestrator Jadwal AI','Tugas · prioritas · antrean'],
 ['snd','p','Tim SND','3 agen'],['adm','p','Tim Admin','2 agen'],['ksr','p','Kasir & Biaya','4 agen'],['sec','p','Security','3 agen'],
-['talk','p','Mesin Percakapan','Dialog · kejadian kantor'],['veh','p','Gerbang & Kendaraan','Pos · parkir · tamu'],['ready','t','DASHBOARD SIAP','Kantor Angen AI aktif']];
+['talk','p','Mesin Percakapan','Dialog · kejadian kantor'],['veh','p','Gerbang & Kendaraan','Pos · parkir · tamu'],['ready','t','DASHBOARD SIAP','Kantor AI Anget aktif']];
 /* posisi per layout: [cx,cy,w,h] */
 var LAY={
 L:{W:960,H:520,fs:15,fsub:10.5,pos:{start:[70,70,104,42],check:[225,70,150,54],dec:[410,70,150,84],yes:[610,38,150,42],no:[610,102,150,42],cfg:[815,70,150,54],world:[815,190,150,54],agents:[610,190,170,54],orch:[395,190,190,58],snd:[150,320,120,48],adm:[300,320,120,48],ksr:[450,320,120,48],sec:[600,320,120,48],talk:[300,450,200,54],veh:[540,450,200,54],ready:[800,450,180,48]},
@@ -73,7 +76,7 @@ var ST=[
 {n:['@branch'],a:2.7,d:1,cap:'@bc'},
 {n:['cfg'],a:3.7,d:.8,real:10,cap:'Memuat pengaturan tersimpan…'},
 {n:['world'],a:4.5,d:1.2,real:45,cap:'Membangun denah kantor 3D…'},
-{n:['agents'],a:5.7,d:.8,real:70,cap:'Mengaktifkan 12 agen karyawan…'},
+{n:['agents'],a:5.7,d:.8,real:70,cap:'Mengaktifkan 12 karyawan, 2 OB & 1 kucing…'},
 {n:['orch'],a:6.5,d:.8,cap:'Orkestrator menyusun jadwal & tugas harian…'},
 {n:['snd','adm','ksr','sec'],a:7.3,d:1,stag:.18,cap:'Tim SND, Admin, Kasir & Security bersiap…'},
 {n:['talk','veh'],a:8.3,d:.9,real:90,cap:'Menyiapkan percakapan, kejadian kantor & kendaraan…'},
@@ -171,17 +174,19 @@ document.addEventListener('DOMContentLoaded',function(){startSplash();boot()});
 </script>
 </head>
 <body class="d">
-<div id="splash"><h1>KANTOR ANGEN <b>AI</b></h1><div class="sub">PROFESSIONAL AI WORKFORCE OFFICE</div><div id="flow" aria-label="Diagram alur sistem Ai Agents kantor"></div><div class="cap" id="spcap">Menyalakan sistem…</div><div class="bar"><i id="spbar"></i></div><div class="pp"><span id="sppp">0%</span> · <span id="spstep">Langkah 1 / 11</span></div><button class="skip" id="spskip" type="button">Lewati ›</button></div>
+<div id="splash"><h1>KANTOR <b>AI</b> ANGET</h1><div class="sub">VIRTUAL OFFICE SIMULATION · POWERED BY BENYORIKI</div><div id="flow" aria-label="Diagram alur sistem Kantor AI Anget"></div><div class="cap" id="spcap">Menyalakan sistem…</div><div class="bar"><i id="spbar"></i></div><div class="pp"><span id="sppp">0%</span> · <span id="spstep">Langkah 1 / 11</span></div><button class="skip" id="spskip" type="button">Lewati ›</button></div>
 <div id="app">
 <header class="pn">
-  <div class="logo"><span class="mark">K</span><div>KANTOR ANGEN <b>AI</b><small>AI Workforce Office</small></div></div>
+  <div class="logo"><span class="mark"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#3de0ff"/></linearGradient></defs><path d="M16 10h9v18l17-18h11L36 29l19 25H43L25 35v19h-9z" fill="url(#kg)"/><path d="M44 10h10v7z" fill="#fff" opacity=".85"/></svg></span><div>KANTOR <b>AI</b> ANGET<small>Virtual Office Simulation</small><small class="pw">Powered by Benyoriki</small></div></div>
   <div class="chip"><i></i><span>SIMULATION</span></div>
   <div class="clock hd" title="Jam realtime"><b id="clk">--:--:--</b><small id="dt"></small></div>
   <div class="clock sim" title="Jam simulasi kantor"><b id="sclk">08:00</b><small id="sday">Hari 1</small></div>
-  <div class="stats"><span><b>12</b><small>Karyawan</small></span><span><b>9</b><small>Komputer</small></span><span><b id="stclk">08:00</b><small>Jam kantor</small></span><span class="wide"><b id="actst">-</b><small>Aktivitas</small></span><span><b id="run">RUNNING</b><small>Simulasi</small></span></div>
+  <div class="stats"><span><b>12+2</b><small>Karyawan+OB</small></span><span><b>1</b><small>Kucing</small></span><span><b>9</b><small>Komputer</small></span><span><b id="stveh">0/0</b><small>Kendaraan/antre</small></span><span><b id="stpow">⚡ ON</b><small>Listrik·Net·AC</small></span><span><b id="stclk">08:00</b><small>Jam kantor</small></span><span class="wide"><b id="actst">-</b><small>Aktivitas</small></span><span><b id="run">RUNNING</b><small>Simulasi</small></span></div>
   <div class="seg"><button data-m="day" class="on" title="Mode siang" aria-label="Mode siang">☀<em> Siang</em></button><button data-m="night" title="Mode malam" aria-label="Mode malam">☾<em> Malam</em></button></div>
   <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
 </header>
+
+<aside id="side" class="pn dk" aria-label="Daftar karakter"><h5>Karakter</h5><div id="sl"></div></aside>
 
 <main id="stage">
   <canvas id="c"></canvas><div id="labels"></div><div id="alerts" aria-live="polite"></div>
@@ -192,7 +197,7 @@ document.addEventListener('DOMContentLoaded',function(){startSplash();boot()});
   <div id="camx" hidden><button data-v="top">top</button><button data-v="front">front</button><button data-v="side">side</button><button id="fs">fs</button></div>
   <div id="tour" class="pn"><button data-t="tour" class="on" title="Auto Tour">🎥<em> AUTO TOUR</em></button><button data-t="pause" title="Pause Camera">❚❚<em> PAUSE CAMERA</em></button><button data-t="resume" title="Resume">▶<em> RESUME</em></button><button data-t="reset" title="Reset Camera">⟲<em> RESET CAMERA</em></button><button data-t="free" title="Free View">✥<em> FREE VIEW</em></button></div>
   <div id="area"></div><div id="feed" class="dk"></div><div id="hint" class="dk">Scroll / pinch: zoom · W/S: zoom · A/D: geser · Q/E: putar · Shift: cepat</div>
-  <div id="note">PROTOTYPE – SEMUA AKTIVITAS ADALAH SIMULASI</div>
+  <div id="note">KANTOR AI ANGET · VIRTUAL OFFICE SIMULATION · POWERED BY BENYORIKI – SEMUA AKTIVITAS ADALAH SIMULASI</div>
 </main>
 
 <aside id="info" class="pn peek">
@@ -218,6 +223,7 @@ document.addEventListener('DOMContentLoaded',function(){startSplash();boot()});
   <div class="dwrap"><nav id="dnav"></nav><div id="dbody"></div></div>
 </aside>
 <input id="impf" type="file" accept="application/json,.json" hidden>
+<footer id="foot" class="dk">KANTOR AI ANGET · Virtual Office Simulation · Powered by Benyoriki · V9 · data dummy lokal</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
 </body>

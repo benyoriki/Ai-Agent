@@ -14,9 +14,11 @@ export const ACT={
  /* V8 */
  search:{label:'Mencari berkas di lemari arsip',pri:4.5,res:'search',dur:[5,7],pose:'doc',go:'mencari berkas di lemari arsip',back:'kembali ke meja membawa berkas'},
  panel:{label:'Memeriksa panel listrik',pri:0,res:'panel',dur:[5,6],pose:'fix',go:'memeriksa panel listrik',back:'kembali setelah memeriksa panel listrik'},
- phone:{label:'Menelepon',pri:4.4,pose:'phone',dur:[3,4],go:'keluar menelepon',back:'selesai menelepon'}
+ phone:{label:'Menelepon',pri:4.4,pose:'phone',dur:[3,4],go:'keluar menelepon',back:'selesai menelepon'},
+ /* V9 */
+ print:{label:'Memeriksa printer',pri:4.3,res:'print',dur:[7,9],pose:'check',go:'menuju printer',back:'kembali ke meja dari printer'}
 };
-export const RES_CAP=(s)=>({toilet:1,pray:3,eat:5,smoke:2,visit:3,patrol:1,search:1,panel:1,tq:2}); // kapasitas = jumlah spot di layout.js; patroli 1 petugas
+export const RES_CAP=(s)=>({toilet:1,pray:3,eat:5,smoke:2,visit:3,patrol:1,search:1,panel:1,tq:2,print:1}); // kapasitas = jumlah spot di layout.js; patroli 1 petugas
 /* verba aktivitas kerja (log) per divisi */
 export const WORKLOG={
  snd:['memeriksa data pengiriman','memeriksa surat jalan','memperbarui data ritase','mencocokkan data kendaraan','menyusun laporan harian','memeriksa dokumen pengiriman'],

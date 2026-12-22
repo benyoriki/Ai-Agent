@@ -50,14 +50,29 @@ export const NODES={
  /* V8: panel listrik, lemari arsip, antrean toilet, ruang tamu SND/Admin, titik turun pengemudi */
  PNL:[32,10.9],AR1:[18.6,1.7],Q1:[24.9,4.4],Q2:[24.9,5.6],
  RS1:[9.4,5.4],RS2:[5,5.4],VSND:[5,3.7],RS3:[15.35,5.4],RS4:[11.5,5.4],VADM:[11.5,3.7],
- DRV_T:[28.7,26.6],DRV_V:[39.45,26.1]};
+ DRV_T:[28.7,26.6],DRV_V:[39.45,26.1],
+ /* V9: titik kerja OB (galon, troli, tempat sampah, kaca, area parkir) */
+ GAL:[17.4,3.6],CRT:[17.5,1.3],WG:[20.5,1.6],BIN1:[24.7,7.7],BIN2:[12,8.5],
+ LOT1:[38.5,20.4],LOT2:[31,20.4],LOT3:[23,20.4],LOT4:[15,20.4],LOT5:[7,20.4],
+ /* V9: titik periksa Security di area masuk & pintu kendaraan petak tengah */
+ SIN:[42.4,20.6],DRV_C:[34.05,27.3],DRV_B2:[38.3,25.4]};
+/* V9: koordinat benda baru (data murni; dipakai render & audit) */
+export const GALLON=[16.45,3.6],CART=[16.7,1.3],BINS=[[25.45,7.7],[12,9.55]],WINDOW_OB=[20,0.16];
 export const EDGES=[['MC','MD'],['MD','MZ1'],['MZ1','MZ2'],['MZ2','MZ3'],['MZ1','S1'],['MZ2','S2'],['MZ3','S3'],['MC','D_SND'],['D_SND','D_ADM'],['D_ADM','C3'],['C3','TW'],['C3','TS'],['TW','TS'],['TW','TM'],['TS','TM'],
  ['TM','TD'],['TD','TI'],['TM','TE'],['TM','TG'],['TS','EA'],['TS','EB'],['TS','EC'],['TS','ED'],['TS','EE'],['TE','K27'],['K27','K'],['K','KR'],['KR','V1'],['KR','A2'],['A2','V2'],['A2','AR'],['AR','AH'],['AR','A3'],['A3','V3'],
  ['SO1','SO2'],['SO2','SO3'],['SO2','B'],['B','C'],['B','G'],['C','DKF'],['DKF','SO4'],['DKF','H3'],['SO3','DKM'],['DKM','SO4'],['SO4','H2'],['SO4','DW1'],['DW1','DW2'],['DW2','SM1'],['DW2','SM2'],['DW2','TG'],['TG','TM'],
  ['DW1','PNL'],['ED','AR1'],['TD','Q1'],['Q1','Q2'],['Q2','TE'],
  ['D_SND','RS1'],['RS1','RS2'],['RS2','VSND'],['D_ADM','RS3'],['RS3','RS4'],['RS4','VADM'],
- ['DRV_T','SO3'],['DRV_V','SO3']];
-export const SPOTS={pray:['S1','S2','S3'],eat:['EA','EB','EC','ED','EE'],toilet:['TI'],smoke:['SM1','SM2'],visit:['V1','V2','V3'],search:['AR1'],panel:['PNL'],tq:['Q1','Q2']};
+ ['DRV_T','SO3'],['DRV_V','SO3'],
+ ['ED','GAL'],['GAL','CRT'],['EB','WG'],['TM','BIN1'],['TE','BIN1'],['D_SND','BIN2'],['BIN2','D_ADM'],
+ ['SO3','SIN'],['SIN','LOT1'],['DRV_C','SO3'],['DRV_B2','SO3'],['SO3','LOT1'],['LOT1','LOT2'],['LOT2','LOT3'],['LOT3','LOT4'],['LOT4','LOT5']];
+/* V9: graf jalan kucing (terpisah dari karyawan): teras, lorong, dek depan. Tidak mencakup toilet, ruang kerja, jalan/parkir kendaraan. */
+export const CAT_NODES={CB1:[17.3,8.1],CB2:[38.6,12.3],CS1:[21.8,2.6],CS2:[19.4,9.1],CS3:[30,12.2],CS4:[12.5,8.0]};
+export const CAT_EDGES=[['MC','D_SND'],['D_SND','CS4'],['CS4','D_ADM'],['D_ADM','CB1'],['CB1','C3'],['C3','TW'],['C3','CS2'],['CS2','TS'],['TW','TS'],['TW','TM'],['TS','TM'],['TS','EA'],['TS','EB'],['TS','EC'],['TS','ED'],['TS','EE'],['EB','CS1'],['EC','CS1'],['TM','TE'],['TM','TD'],['TM','TG'],['TG','DW2'],['DW2','SM1'],['DW2','SM2'],['SM2','CS3'],['CS3','DW1'],['DW1','SO4'],['SO4','CB2'],['TE','K27']];
+export const CAT_SPOTS={sleep:['CB1','CB2','CS1'],sit:['CS1','CS2','CS3','TS','EC','CB2'],groom:['CS1','CS2','CB1','CS3'],roam:['TS','TM','TW','TE','C3','EA','EB','EC','ED','EE','DW2','SM1','SM2','CS1','CS2','CS3','CS4','D_SND','D_ADM','MC','DW1','SO4','TG','TD']};
+export const catPt=n=>CAT_NODES[n]||NODES[n];
+export const SPOTS={pray:['S1','S2','S3'],eat:['EA','EB','EC','ED','EE'],toilet:['TI'],smoke:['SM1','SM2'],visit:['V1','V2','V3'],search:['AR1'],panel:['PNL'],tq:['Q1','Q2'],print:['AH']};
+export const PRINTER=[35.6,7.5]; // printer kantor di samping rak berkas (V9)
 export const RACK=[34.5,7.5]; // rak berkas (bukan komputer) untuk karyawan kasir ke-4
 export const ARCHIVE=[18.6,.45]; // lemari arsip di dinding belakang teras
 export const PANEL=[32,10.22]; // panel listrik di dinding depan area kasir
@@ -66,9 +81,19 @@ export const ROAD={x1:44,x2:126,z1:19,z2:29};
 export const LOT={x1:0,x2:44,z1:19,z2:33.5};
 export const LANE={in:22.2,out:25.8,spawn:124};
 export const BAYS={truck:{x:27,z:29,R:5,Rout:4,lane:24.4},van:{x:38,z:28,R:4,Rout:3,lane:24.2}};
+/* V9: tiga petak parkir. kinds = jenis kendaraan yang boleh memakai petak; door = node pintu pengemudi */
+export const BAYLIST=[
+ {id:'B1',x:27,z:29,R:5,Rout:4,lane:24.4,kinds:['truck','truckM'],door:'DRV_T'},
+ {id:'B2',x:38,z:28,R:4,Rout:3,lane:24.2,kinds:['truckM','van','guest'],door:'DRV_V'},
+ {id:'B3',x:32.8,z:28.6,R:3.2,Rout:3,lane:24.3,kinds:['van','guest'],door:'DRV_C'}];
+export const INSPECT_X=44.4; // posisi bumper belakang kendaraan saat diperiksa di dalam palang (di barat palang x=47)
+export const QUEUE={gap:1.7,headFront:49.4,spawnX:124,lane:22.2};
 export const CHECK={truck:51.8,van:51.3,barrier:{x:47,z:19.6,len:4.8}};
 export const DOOR={truck:[28.7,26.6],van:[39.45,26.1]}; // rak berkas (bukan komputer) untuk karyawan kasir ke-4
 export const pt=n=>NODES[n];
+const CADJ={};CAT_EDGES.forEach(([a,b])=>{const A=catPt(a),B=catPt(b),d=Math.hypot(A[0]-B[0],A[1]-B[1]);(CADJ[a]=CADJ[a]||[]).push([b,d]);(CADJ[b]=CADJ[b]||[]).push([a,d])});
+export function catRoute(a,b){if(a===b)return[a];const D={[a]:0},P={},Q=new Set(Object.keys(CADJ));while(Q.size){let u=null;for(const q of Q)if(D[q]!==undefined&&(u===null||D[q]<D[u]))u=q;if(u===null||u===b)break;Q.delete(u);for(const[v,d]of CADJ[u]||[])if(D[v]===undefined||D[u]+d<D[v]){D[v]=D[u]+d;P[v]=u}}if(D[b]===undefined)return null;const r=[b];while(r[0]!==a)r.unshift(P[r[0]]);return r}
+export const catNodes=()=>Object.keys(CADJ);
 const ADJ={};EDGES.forEach(([a,b])=>{const d=Math.hypot(NODES[a][0]-NODES[b][0],NODES[a][1]-NODES[b][1]);(ADJ[a]=ADJ[a]||[]).push([b,d]);(ADJ[b]=ADJ[b]||[]).push([a,d])});
 export function graphRoute(a,b){ // Dijkstra
  if(a===b)return[a];const D={[a]:0},P={},Q=new Set(Object.keys(NODES));
@@ -87,7 +112,9 @@ const boxes=()=>[
  ...DESKS.map(([x,z,w],i)=>[x-w/2,z-.4,x+w/2,z+.4,'meja'+i]),
  ...SEATS.map(([x,z],i)=>[x-.25,z-.2,x+.25,z+.34,'kursi'+i]),
  ...PLANTS.map(([x,z])=>[x-.2,z-.2,x+.2,z+.2,'tanaman']),
- [0,13.7,40,14.3,'pagar'],[RACK[0]-.45,RACK[1]-.3,RACK[0]+.45,RACK[1]+.3,'rak']];
+ [0,13.7,40,14.3,'pagar'],[RACK[0]-.45,RACK[1]-.3,RACK[0]+.45,RACK[1]+.3,'rak'],
+ [PRINTER[0]-.38,PRINTER[1]-.32,PRINTER[0]+.38,PRINTER[1]+.32,'printer'],[GALLON[0]-.25,GALLON[1]-.25,GALLON[0]+.25,GALLON[1]+.25,'galon'],[CART[0]-.4,CART[1]-.3,CART[0]+.4,CART[1]+.3,'troli'],
+ ...BINS.map(([x,z],i)=>[x-.22,z-.22,x+.22,z+.22,'tong'+i])];
 export function auditPaths(){
  const B=boxes(),bad=[];let n=0;
  const chk=(name,pts,own)=>{for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],st=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.05)||1;
@@ -96,6 +123,11 @@ export function auditPaths(){
  EDGES.forEach(([a,b])=>chk(`sisi ${a}-${b}`,[NODES[a],NODES[b]],-1));
  WORKERS.forEach((w,i)=>{const e=seatExit(w,i);chk('kursi'+i,[SEATS[w[1]],...e.pts],w[1]);const l=e.pts[e.pts.length-1],q=NODES[e.entry];if(Math.hypot(l[0]-q[0],l[1]-q[1])>.01)bad.push(`kursi${i}: ujung jalur pribadi bukan node ${e.entry}`)});
  chk('security-kursi',[SEATS[SEC.seat],NODES.SO1],SEC.seat);
+ CAT_EDGES.forEach(([a,b])=>chk(`kucing ${a}-${b}`,[catPt(a),catPt(b)],-1));
+ /* kucing tidak boleh di toilet, jalan raya, atau area parkir */
+ const forbid=[[22.5,0,26,3.5,'toilet'],[44,19,126,29,'jalan'],[0,19,44,33.5,'parkir']];
+ for(const n in CAT_NODES)for(const f of forbid)if(CAT_NODES[n][0]>f[0]&&CAT_NODES[n][0]<f[2]&&CAT_NODES[n][1]>f[1]&&CAT_NODES[n][1]<f[3])bad.push(`kucing: node ${n} di ${f[4]}`);
+ CAT_EDGES.forEach(([a,b])=>{for(const f of forbid){const A=catPt(a),Bp=catPt(b);for(let i=0;i<=20;i++){const x=A[0]+(Bp[0]-A[0])*i/20,z=A[1]+(Bp[1]-A[1])*i/20;if(x>f[0]&&x<f[2]&&z>f[1]&&z<f[3]){bad.push(`kucing: sisi ${a}-${b} melewati ${f[4]}`);break}}}});
  return{segmenDiuji:n,pelanggaran:bad,ok:bad.length===0};
 }
 /* uji dinamis: apakah titik (x,z) menembus benda padat? (own = indeks kursi sendiri yang boleh disentuh) */
