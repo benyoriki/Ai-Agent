@@ -312,9 +312,22 @@ new ResizeObserver(rs).observe(stage);
 let goal=null,sel=-1,paused=false,speed=1;
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,kf=()=>Math.max(1,1.15/cam.aspect);
 function fly(p,t,d=1.1){goal={p,t,p0:cam.position.clone(),t0:ctl.target.clone(),u:0,d}}
-function view(n,snap){fitView=n;const pv=n==='iso'&&cam.aspect<.9,d=V(...(pv?[.85,.62,.4]:DIR[n])).normalize(),[hw,hh]=pv?[13,27]:FIT[n],tv=Math.tan(cam.fov*Math.PI/360),p=T0.clone().addScaledVector(d,Math.max(hw/(tv*cam.aspect),hh/tv)*1.08);
+/* sudut awal & tujuan Reset Camera: depan-samping, seluruh area (gedung, parkir, gerbang) masuk layar */
+const DEFAULT_OFFICE_VIEW={dir:[.3,.62,.72],dirTegak:[.32,.66,.68],maxTegakX:44,min:[-1,0,-1],max:[57,3,34],margin:1.04};
+function officeView(){const P={...DEFAULT_OFFICE_VIEW},h=stage.clientHeight||1;if(cam.aspect<.9)P.max=[P.maxTegakX,3,34];const d=V(...(cam.aspect<.9?P.dirTegak:P.dir)).normalize(),r=V(0,1,0).cross(d).normalize(),u=d.clone().cross(r),
+  tv=Math.tan(cam.fov*Math.PI/360),th=tv*cam.aspect,tvv=tv*h/(h+(mob()?sheetPx:0)),t=V(...P.min).add(V(...P.max)).multiplyScalar(.5),C=[];
+  for(let i=0;i<8;i++)C.push(V(i&1?P.max[0]:P.min[0],i&2?P.max[1]:P.min[1],i&4?P.max[2]:P.min[2]));
+  let dist=0;for(let k=0;k<3;k++){dist=0;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const c of C){const q=c.clone().sub(t);dist=Math.max(dist,q.dot(d)+Math.max(Math.abs(q.dot(r))/th,Math.abs(q.dot(u))/tvv)*P.margin)}
+    for(const c of C){const q=c.clone().sub(t),z=dist-q.dot(d),x=q.dot(r)/z,y=q.dot(u)/z;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+    t.addScaledVector(r,(x0+x1)/2*dist).addScaledVector(u,(y0+y1)/2*dist)}
+  return{p:t.clone().addScaledVector(d,dist),t}}
+function view(n,snap){fitView=n;if(n==='iso'){ctl.autoRotate=false;follow=null;const o=officeView();if(snap){goal=null;cam.position.copy(o.p);ctl.target.copy(o.t);ctl.update()}else fly(o.p,o.t);return}const pv=n==='iso'&&cam.aspect<.9,d=V(...(pv?[.85,.62,.4]:DIR[n])).normalize(),[hw,hh]=pv?[13,27]:FIT[n],tv=Math.tan(cam.fov*Math.PI/360),p=T0.clone().addScaledVector(d,Math.max(hw/(tv*cam.aspect),hh/tv)*1.08);
  if(snap){goal=null;cam.position.copy(p);ctl.target.copy(T0)}else fly(p,T0.clone())}
 function zoom(f){fitView=null;const v=cam.position.clone().sub(ctl.target),l=THREE.MathUtils.clamp(v.length()*f,ctl.minDistance,ctl.maxDistance);fly(ctl.target.clone().add(v.setLength(l)),ctl.target.clone(),.35)}
+const stopAuto=()=>{ctl.autoRotate=false;if(tm==='tour'){goal=null;setTm('free')}};
+let mx=null;R.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(tm!=='tour'&&!ctl.autoRotate){mx=null;return}if(!mx){mx=[e.clientX,e.clientY];return}if(Math.hypot(e.clientX-mx[0],e.clientY-mx[1])>6)stopAuto()});
+R.domElement.addEventListener('pointerdown',stopAuto);R.domElement.addEventListener('wheel',stopAuto,{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('[data-v="in"],[data-v="out"],[data-v="pan"]'))stopAuto()},true);
 ctl.addEventListener('start',()=>{goal=null;fitView=null;if(tm==='tour')setTm('free')});
 
 /* ---------- state UI & seleksi ---------- */
@@ -564,8 +577,8 @@ const prod=c=>c.totT?Math.round((c.workT||0)/c.totT*100):0,api={prod,PC,VM,pcInf
  events=new Events({printer:st=>{prn.emissive.setHex(st==='ok'?0x2cff6a:st==='jam'?0xff3030:0xffb020);prn.emissiveIntensity=1.4},CH,OB,crew,sched,world,byId,scene:sceneConv,log:t=>sched.emit({kind:'sys',text:t}),alert:alertSet,refresh:refreshMon,enabled:()=>ST.sim.events!==false,traffic,visit:traffic,rain:()=>world.rain,fx:()=>lightFx()});
  stp('evt',!!events,'event engine gagal');prog(90);await tick();
  UI=initUI(api);stp('dash',!!UI,'dashboard gagal');window.__sim={CH,OB,HUM,ALL,sched,CV,ST,api,hitBox,FLEET,crew,get cat(){return CATB},get traffic(){return traffic},get visit(){return visit},get events(){return events},world};applyView();setMode(ST.mode==='night');stp('light');speed=ST.speed;setSpeed(speed);resetSim();setRun(false);
- view('iso',true);fitView=null;cutApply(true);
- if(ST.camMode==='tour'){cam.position.set(...STOPS[0].p);ctl.target.set(...STOPS[0].t);setTm('tour');tgo(0)}else{view('iso',true);setTm('free')}
+ cutApply(true);
+ setTm('free');ctl.autoRotate=false;view('iso',true);
  stp('cam',!!ctl&&!!cam);UI.showDash();const runDiag=()=>{const a=window.__audit(),T=traffic.stats();const r=[{id:'pw',ok:!!world.power,why:'listrik padam'},{id:'net',ok:!!world.net,why:'internet terputus'},{id:'ac',ok:world.ac!==false,why:'AC mati'},{id:'pc',ok:PC.length===9,why:'jumlah komputer '+PC.length},{id:'chr',ok:a.manusia===14&&a.kucing===1,why:'karakter tidak lengkap'},{id:'veh',ok:!!traffic&&typeof T.total==='number',why:'antrean kendaraan tidak merespons'},{id:'env',ok:!!gate,why:'lingkungan kantor gagal dibuat'},{id:'db',ok:validateDB().ok,why:'database dialog tidak valid'}];window.__SPL&&window.__SPL.diag(r);if(!a.ok)console.warn('Audit gagal, lihat console')};runDiag();if(window.__SPL)window.__SPL.onRetry=id=>{if(id==='diag')runDiag();else location.reload()};
  initUpdater({toast:UI.toast,auto:ST.sim.autoUpdate});prog(100);await tick();loop();window.__SPL&&window.__SPL.ready();
 })().catch(e=>{console.error(e);window.__SPL&&window.__SPL.fail(e.message)});

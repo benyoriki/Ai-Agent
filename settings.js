@@ -4,8 +4,8 @@ const DEFAULTS={
  version:VERSION,
  mode:'day',            // day | night
  speed:1,               // 1 | 2 | 4
- camMode:'tour',        // tour | free
- autoTour:true,
+ camMode:'free',        // tour | free
+ autoTour:false,
  viewPref:'auto',       // auto | mobile | desktop
  panels:{drawer:false,tab:'dashboard',info:'peek',dashboard:true,feed:true},
  sim:{secPerMin:4,maxAway:4,maxConv:2,convMin:6,convMax:13,smoking:true,bubbles:true,nameTags:false,crossDivision:true,autoSave:true,events:true,eventRate:1,vehicles:true,autoUpdate:false,sound:false,cat:true,ob:true,vehRate:1,maxQueue:4,quality:'auto'},
@@ -26,7 +26,7 @@ export const parseT=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?Math.
 export const fmtT=m=>{m=Math.floor(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function validate(s){ // batasi nilai ke rentang aman
- s.speed=[1,2,4].includes(s.speed)?s.speed:1;s.mode=s.mode==='night'?'night':'day';s.camMode=s.camMode==='free'?'free':'tour';
+ s.speed=[1,2,4].includes(s.speed)?s.speed:1;s.mode=s.mode==='night'?'night':'day';s.camMode='free';s.autoTour=false;
  s.viewPref=['auto','mobile','desktop'].includes(s.viewPref)?s.viewPref:'auto';
  const q=s.sim;q.eventRate=clamp(q.eventRate,.3,3);q.secPerMin=clamp(q.secPerMin,.5,10);q.maxAway=clamp(Math.round(q.maxAway),1,6);q.maxConv=clamp(Math.round(q.maxConv),1,3);
  q.vehRate=clamp(q.vehRate,.3,3);q.maxQueue=clamp(Math.round(q.maxQueue),1,6);q.quality=['auto','high','low'].includes(q.quality)?q.quality:'auto';
