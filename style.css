@@ -132,3 +132,7 @@ body.m .stats::-webkit-scrollbar{display:none}
 body.m .stats span{flex:0 0 auto;min-width:74px;padding:3px 8px;border-radius:10px}
 body.m .stats .wide{grid-column:auto;order:0;min-width:130px}
 body.m header{padding:5px 8px;gap:5px 8px}
+
+#side input,#side select{width:100%;margin:0 0 5px;background:#0a1a3a;border:1px solid var(--bd);border-radius:8px;padding:6px 8px;color:var(--tx);font-size:12px}
+.pbar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:3px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--ok))}
+.prd{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:11.5px;margin-bottom:6px}.prd b{color:var(--c)}.prd .pbar{grid-column:1/3}

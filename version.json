@@ -1,11 +1,11 @@
 {
- "version": "9.0",
+ "version": "10.0",
  "notes": [
-  "KANTOR AI ANGET – Virtual Office Simulation, powered by Benyoriki",
-  "2 petugas OB (Dedi & Wawan) dengan tugas bergantian dan koordinasi",
-  "1 kucing kantor (Mimo) dengan perilaku mandiri",
-  "Sistem antrean kendaraan: gerbang, pemeriksaan, parkir, SND/Admin, keluar",
-  "22 kejadian kantor (listrik, AC, internet, hujan, atap bocor, dll.)",
-  "Dialog baru: OB, kucing, kendaraan/driver, kejadian"
+  "Loading screen flowchart 18 tahap (±30 detik) terhubung proses nyata",
+  "Tur kamera sinematik 9 urutan",
+  "5 kejadian baru: rapat mendadak, pekerjaan menumpuk, ruangan berantakan, barang datang, tamu penting",
+  "OB: merapikan kursi & menyiram tanaman",
+  "Kendaraan baru: mobil pribadi & motor",
+  "Klik komputer & kendaraan, cari/filter karyawan, produktivitas, LOD karakter di luar layar"
  ]
 }

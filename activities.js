@@ -7,6 +7,7 @@ export const ACT={
  ibadah:{label:'Ibadah (simulasi)',pri:3,res:'pray',dur:[10,14],brk:true,pose:'pray',go:'menuju musola untuk ibadah',back:'selesai ibadah, kembali bekerja',say:['Saya ke musola sebentar.','Sudah waktunya ibadah, saya ke musola.','Permisi, saya ke musola dulu.'],ret:['Silakan, saya lanjutkan dulu pekerjaannya.','Sudah selesai, saya kembali bekerja.']},
  eat:{label:'Makan siang',pri:4,res:'eat',dur:[20,25],brk:true,pose:'eat',go:'makan di teras',back:'selesai makan, kembali ke meja',say:['Sudah makan? Saya ke teras dulu.','Waktunya makan, saya ke teras ya.','Saya makan dulu sebentar.'],ret:['Nanti kita lanjutkan pekerjaannya.','Sebentar lagi saya kembali ke meja.']},
  smoke:{label:'Istirahat di luar',pri:5,res:'smoke',dur:[4,5],brk:true,pose:'smoke',go:'istirahat di area luar teras',back:'kembali ke meja dari area luar',say:['Saya ke luar sebentar.','Sebentar ya, ke teras luar dulu.'],ret:['Lanjut lagi.','Saya kembali ke meja.']},
+ meet:{label:'Rapat singkat di teras',pri:6,pose:'talk',dur:[5,7],go:'menuju teras untuk rapat singkat',back:'kembali ke meja setelah rapat'},
  visit:{label:'Memeriksa dokumen di meja rekan',pri:5,res:'visit',dur:[4,6],pose:'talk',go:'membawa berkas ke meja rekan',back:'kembali ke posisi pemeriksaan dokumen'},
  patrol:{label:'Patroli area',pri:5,res:'patrol',pose:'look',go:'memulai patroli area',back:'kembali ke pos setelah patroli'},
  inspect:{label:'Pemeriksaan kendaraan',pri:5,res:'patrol',pose:'look',go:'memeriksa kendaraan di gerbang',back:'kembali ke pos setelah pemeriksaan'},

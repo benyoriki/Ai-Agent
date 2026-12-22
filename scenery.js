@@ -53,7 +53,7 @@ export function buildFurniture(E){
 }
 
 /* model kendaraan: badan, kaca, roda berputar, lampu depan/belakang/rem/hazard, plat nama. kind: truck|truckM|van|guest */
-const PAL={truck:[0x2f5db3,0xc2452d,0x2e8b57],truckM:[0xe0a526,0x3a7bd5,0x8a5cc2],van:[0x2f5db3,0x1d9a8a,0xd9693a],guest:[0xd9d9de,0x2b2f38,0xa8302c,0x2f6fd0]};
+const PAL={priv:[0x9a2f3a,0x2f4f8a,0x3a3d46,0xe8e8ec],motor:[0xc23b2b,0x2f6fd0,0x222222],truck:[0x2f5db3,0xc2452d,0x2e8b57],truckM:[0xe0a526,0x3a7bd5,0x8a5cc2],van:[0x2f5db3,0x1d9a8a,0xd9693a],guest:[0xd9d9de,0x2b2f38,0xa8302c,0x2f6fd0]};
 export function makeVehicleMesh(kind,E,opt={}){
  const {M,box,S,glassM}=E,g=new THREE.Group(),wheels=[],vr=opt.variant||0,pal=PAL[kind]||PAL.van,col=pal[vr%pal.length];
  const head=new THREE.MeshStandardMaterial({color:0xfff5d0,emissive:0xfff0b0,emissiveIntensity:0}),tail=new THREE.MeshStandardMaterial({color:0x6a1010,emissive:0xff2020,emissiveIntensity:.2}),rev=new THREE.MeshStandardMaterial({color:0xdddddd,emissive:0xffffff,emissiveIntensity:0}),haz=new THREE.MeshStandardMaterial({color:0x7a4a00,emissive:0xffa000,emissiveIntensity:0});
@@ -75,6 +75,12 @@ export function makeVehicleMesh(kind,E,opt={}){
   [-2.1,1.6].forEach(x=>{const a=wheel(x,.98,.44);wheel(x,-.98,.44);if(x<0)flatW=a});
   plate('LOGISTIK','ANTAR CEPAT',2.8,.9,-.9,2.0,1.04,false);plate('LOGISTIK','ANTAR CEPAT',2.8,.9,-.9,2.0,-1.04,true);
   lights(2.24,-2.66,[.7,-.7],.85,.85);box(.06,.16,.2,-2.66,.62,0,rev,g);
+ }else if(kind==='motor'){
+  box(1.5,.18,.34,0,.6,0,M(0x222222),g);box(.7,.45,.34,-.05,.85,0,M(col),g);box(.5,.1,.3,-.5,1.0,0,M(0x1a1a1a),g);box(.08,.5,.08,.62,1.0,0,M(0x888888),g);box(.06,.06,.7,.64,1.25,0,M(0x222222),g);
+  [-.62,.68].forEach(x=>{const a=wheel(x,0,.3);if(x<0)flatW=a});lights(1.02,-1.02,[0],.95,.85);
+ }else if(kind==='priv'){
+  box(4.0,.7,1.72,0,.65,0,M(col),g);box(1.9,.6,1.55,-.3,1.22,0,M(col),g);box(.05,.48,1.4,.65,1.22,0,glassM,g);box(.05,.48,1.4,-1.25,1.22,0,glassM,g);box(1.4,.48,.04,-.3,1.24,.79,glassM,g);box(1.4,.48,.04,-.3,1.24,-.79,glassM,g);
+  [-1.25,1.25].forEach(x=>{const a=wheel(x,.8,.33);wheel(x,-.8,.33);if(x<0)flatW=a});lights(2.02,-2.02,[.62,-.62],.7,.75);box(.06,.14,.18,-2.02,.55,0,rev,g);
  }else if(kind==='guest'){
   box(4.1,.7,1.75,0,.65,0,M(col),g);box(2.1,.62,1.6,-.3,1.25,0,M(col),g);box(.05,.5,1.45,.78,1.25,0,glassM,g);box(.05,.5,1.45,-1.38,1.25,0,glassM,g);box(1.6,.5,.04,-.3,1.27,.81,glassM,g);box(1.6,.5,.04,-.3,1.27,-.81,glassM,g);
   [-1.3,1.3].forEach(x=>{const a=wheel(x,.82,.34);wheel(x,-.82,.34);if(x<0)flatW=a});

@@ -59,6 +59,8 @@ add('rest',[
  ['A: Istirahat dulu, Wan. Minum.','B: Boleh, Mas. Capek juga seharian.','A: Teh hangat enak nih.'],
  ['A: Sudah jam istirahat. Kita makan siang.','B: Ayo, nanti lanjut parkiran.']],
  ['Istirahat sebentar, minum dulu.','Kaki pegal, duduk sebentar.','Setelah ini lanjut lagi.']);
+add('chairs',[['A: Kursi di area istirahat berantakan lagi.','B: Biar saya rapikan, Mas.'],['A: Kursinya saya sejajarkan ke meja ya.','B: Oke, jangan lupa lap sandarannya.']],['Kursi dirapikan satu-satu.','Kursi dan bangku disejajarkan.','Rapi dulu sebelum jam istirahat.']);
+add('water',[['A: Tanaman di depan Admin sudah kering.','B: Disiram pelan-pelan saja, Mas.'],['A: Airnya cukup nggak buat semua pot?','B: Cukup. Nanti isi lagi kalau kurang.']],['Tanaman disiram secukupnya.','Daunnya segar lagi setelah disiram.','Pot di lorong sekalian disiram.']);
 add('gen',[
  ['A: Hari ini kantor ramai ya.','B: Iya, banyak kendaraan masuk.','A: Semoga lancar sampai sore.'],
  ['A: Kerja bersih itu kelihatan sepele tapi penting.','B: Betul, Mas. Kantor nyaman kalau bersih.']],

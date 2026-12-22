@@ -26,7 +26,13 @@ export const EVENT_LIST={
  lunch:{label:'Pesan makan siang',icon:'🍱',w:1.2,from:11*60,to:12.5*60,cat:'Karyawan'},
  finger:{label:'Mesin absen error',icon:'☝',w:.6,from:8*60,to:9.5*60,cat:'Fasilitas'},
  burst:{label:'Kendaraan datang bersamaan',icon:'🚚',w:1,from:8.5*60,to:16*60,cat:'Kendaraan'},
- drvlate:{label:'Pengemudi terlambat',icon:'⏰',w:.8,from:8.5*60,to:16*60,cat:'Kendaraan'}};
+ drvlate:{label:'Pengemudi terlambat',icon:'⏰',w:.8,from:8.5*60,to:16*60,cat:'Kendaraan'},
+ meeting:{label:'Rapat mendadak',icon:'📣',w:1,from:9*60,to:15.5*60,cat:'Karyawan'},
+ pile:{label:'Pekerjaan menumpuk',icon:'📚',w:1,from:9*60,to:16*60,cat:'Dokumen'},
+ messy:{label:'Ruangan berantakan',icon:'🧺',w:.9,from:9*60,to:16*60,cat:'OB'},
+ delivery:{label:'Barang datang',icon:'📦',w:.9,from:9*60,to:15.5*60,cat:'Kendaraan'},
+ vip:{label:'Tamu penting datang',icon:'🤝',w:.5,from:9*60,to:15*60,cat:'Kendaraan'}};
+const h_sec=x=>x.h.CH.find(c=>c.div==='security'&&c.g&&c.g.visible)||x.h.CH.find(c=>c.div==='security');
 export class Events{
  constructor(h){this.h=h;this.reset()}
  reset(){this.run=[];this.next=8*60+25;this.hist=[];this.last={};this.ids=new Set()}
@@ -173,7 +179,23 @@ export class Events{
   *lunch(x){const a=x.who('any'),b=a&&x.other(a);if(a&&b)yield*x.scene('evt:lunch',{A:b,B:a})},
   *finger(x){const a=x.who('any'),b=a&&x.other(a);if(a&&b)yield*x.scene('evt:fingerprint',{A:a,B:b})},
   *burst(x){x.traffic.burst(3);yield*x.pause(30)},
-  *drvlate(x){x.traffic.schedule({issue:'late'});yield*x.pause(20)}
+  *drvlate(x){x.traffic.schedule({issue:'late'});yield*x.pause(20)},
+  *meeting(x){
+   const a=x.who('any'),b=a&&x.who('any',a);if(!a||!b)return;x.alert('meet','📣 Rapat mendadak');x.log(`${a.nick} mengajak ${b.nick} rapat singkat di teras.`);yield*x.scene('evt:meeting.call',{A:a,B:b});
+   const pa=x.sched.assign(a,'meet',{exp:45,via:[['EA',10,'rapat singkat']]}),pb=x.sched.assign(b,'meet',{exp:45,via:[['EB',10,'rapat singkat']]});
+   yield x.until(()=>a.atDest&&b.atDest&&a.task&&b.task,70);yield*x.scene('evt:meeting.talk',{A:a,B:b});yield x.until(()=>pa.done&&pb.done,70);x.alert('meet',null);x.log('Rapat singkat selesai, semua kembali bekerja.')},
+  *pile(x){
+   const a=x.who('any'),b=a&&x.other(a);if(!a||!b)return;x.alert('pile','📚 Pekerjaan menumpuk');x.log(`Pekerjaan ${a.nick} menumpuk, deadline mendekat.`);x.pose(a,'read',14);yield*x.scene('evt:pile.start',{A:a,B:b});
+   x.pose(b,'doc',10);yield*x.pause(25);yield*x.scene('evt:pile.help',{A:a,B:b});yield*x.pause(20);yield*x.scene('evt:pile.done',{A:a,B:b});x.alert('pile',null)},
+  *messy(x){
+   const a=x.who('any'),o=x.ob('OB-02');if(!a)return;x.alert('messy','🧺 Ruangan berantakan');x.crew.dirty&&x.crew.dirty('meja',.7);x.crew.dirty&&x.crew.dirty('kursi',.7);
+   yield*x.scene('evt:messy.start',{A:a,B:o});const p=x.crew.request('wipe',{who:'OB-02'});x.log('Wawan merapikan dan membersihkan area yang berantakan.');yield x.until(()=>p.done,90);const q=x.crew.request('chairs',{who:'OB-02'});yield x.until(()=>q.done,90);x.alert('messy',null);yield*x.scene('evt:messy.done',{A:o,B:a})},
+  *delivery(x){
+   const sec=h_sec(x),b=x.who('snd')||x.who('any');x.traffic.spawnNow('van','none');if(sec&&b)yield*x.scene('evt:delivery.notice',{A:sec,B:b});x.log('Kendaraan pengiriman barang tiba di gerbang.');yield*x.pause(40);
+   if(b){const c=x.other(b);if(c)yield*x.scene('evt:delivery.check',{A:b,B:c})}},
+  *vip(x){
+   const sec=h_sec(x),b=x.who('admin')||x.who('any'),c=b&&x.other(b);x.alert('vip','🤝 Tamu penting');x.traffic.spawnNow('guest','none');x.log('Tamu penting dijadwalkan datang; area kantor dirapikan.');
+   if(sec&&b)yield*x.scene('evt:vip.notice',{A:sec,B:b});x.crew.request('wipe',{who:'OB-02'});if(b&&c)yield*x.scene('evt:vip.prep',{A:b,B:c});yield*x.pause(50);x.alert('vip',null)}
  }}
  /* ---------- putaran ---------- */
  update(dt,mins,rate=1){

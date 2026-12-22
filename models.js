@@ -50,13 +50,14 @@ export function attachTools(E,c){
  const cloth=mk();cloth.position.set(0,-.33,.04);box(.13,.02,.1,0,0,.03,M(0x7fd0ff),cloth);box(.03,.1,.03,0,.05,0,M(0x2f7bff),cloth);
  const bin=new THREE.Group();bin.position.set(0,.05,.36);bin.visible=false;T.add(bin);box(.34,.36,.28,0,0,0,M(0x2f6f4a),bin);box(.36,.04,.3,0,.2,0,M(0x234f36),bin);box(.28,.06,.22,0,.22,0,M(0x1a1a1f),bin);
  const gal=new THREE.Group();gal.position.set(0,.1,.3);gal.visible=false;T.add(gal);box(.26,.34,.26,0,0,0,M(0x7fc4ff,{transparent:true,opacity:.85,roughness:.15}),gal);box(.1,.08,.1,0,.2,0,M(0x2f7bff),gal);box(.12,.03,.12,0,.25,0,M(0x2f7bff),gal);
- c.tm={broom,mop,cloth,bin,gal};
+ const can=mk();can.position.set(0,-.3,.1);box(.16,.14,.12,0,0,.04,M(0x2f9e6a),can);box(.22,.03,.03,.1,.04,.04,M(0x2f9e6a),can);box(.04,.04,.04,0,.1,.04,M(0x1e7a50),can);
+ c.tm={broom,mop,cloth,bin,gal,can};
  return c.tm;
 }
 export function toolPose(c){ // visibilitas alat sesuai tugas
  const tm=c.tm;if(!tm)return;const t=c.tool,p=c.pose;
  tm.broom.visible=t==='broom';tm.mop.visible=t==='mop';tm.cloth.visible=t==='cloth';
- tm.bin.visible=t==='bin'||p==='liftbin';tm.gal.visible=t==='gallon';
+ tm.bin.visible=t==='bin'||p==='liftbin';tm.gal.visible=t==='gallon';tm.can.visible=t==='can';
 }
 
 /* ---------- kucing ---------- */

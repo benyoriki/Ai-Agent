@@ -84,8 +84,8 @@ export const BAYS={truck:{x:27,z:29,R:5,Rout:4,lane:24.4},van:{x:38,z:28,R:4,Rou
 /* V9: tiga petak parkir. kinds = jenis kendaraan yang boleh memakai petak; door = node pintu pengemudi */
 export const BAYLIST=[
  {id:'B1',x:27,z:29,R:5,Rout:4,lane:24.4,kinds:['truck','truckM'],door:'DRV_T'},
- {id:'B2',x:38,z:28,R:4,Rout:3,lane:24.2,kinds:['truckM','van','guest'],door:'DRV_V'},
- {id:'B3',x:32.8,z:28.6,R:3.2,Rout:3,lane:24.3,kinds:['van','guest'],door:'DRV_C'}];
+ {id:'B2',x:38,z:28,R:4,Rout:3,lane:24.2,kinds:['truckM','van','guest','priv'],door:'DRV_V'},
+ {id:'B3',x:32.8,z:28.6,R:3.2,Rout:3,lane:24.3,kinds:['van','guest','priv','motor'],door:'DRV_C'}];
 export const INSPECT_X=44.4; // posisi bumper belakang kendaraan saat diperiksa di dalam palang (di barat palang x=47)
 export const QUEUE={gap:1.7,headFront:49.4,spawnX:124,lane:22.2};
 export const CHECK={truck:51.8,van:51.3,barrier:{x:47,z:19.6,len:4.8}};

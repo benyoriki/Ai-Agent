@@ -1,9 +1,16 @@
-# KANTOR AI ANGET – V9
+# KANTOR AI ANGET – V10
 **VIRTUAL OFFICE SIMULATION · POWERED BY BENYORIKI**
 
 Simulasi kantor virtual 3D (Three.js, ES Modules) yang berjalan penuh di browser. Semua aktivitas adalah simulasi lokal dengan data dummy: tidak ada AI agent sungguhan, API berbayar, atau backend.
 
-## Isi V9 (lanjutan V8)
+## Baru di V10
+- Loading screen flowchart 18 tahap (±30 detik): tiap tahap baru COMPLETE setelah modul aslinya melapor; ada status WAITING/PROCESSING/COMPLETE/WARNING, cabang diagnostik (listrik, internet, AC, komputer, karakter, kendaraan), tombol Coba lagi dan Lewati (hanya mempercepat; tidak menutup sebelum sistem siap).
+- Tur kamera sinematik: depan kantor → gerbang → parkir → area OB → ruang kerja → komputer → diskusi → kendaraan → kucing → seluruh kantor.
+- Kejadian baru: rapat mendadak, pekerjaan menumpuk, ruangan berantakan, barang datang, tamu penting (total 27).
+- OB: merapikan kursi, menyiram tanaman. Kendaraan: mobil pribadi dan motor.
+- Klik komputer/kendaraan untuk info, pencarian dan filter divisi di sidebar, produktivitas dan tugas selesai/tertunda, LOD (karakter di luar layar diupdate jarang).
+
+## Isi V9 (dasar)
 - 12 karyawan + 2 petugas OB (Dedi, Wawan) = 14 manusia, 1 kucing kantor (Mimo), 9 komputer, 9 ruangan (denah tidak diubah).
 - OB bekerja berdasarkan kebutuhan (menyapu, mengepel, kaca, sampah, galon, toilet, parkir, stok), tidak pernah mengerjakan tugas yang sama bersamaan, dan bertemu untuk koordinasi.
 - Kucing: jalur sendiri (tidak masuk toilet/jalan kendaraan/menembus dinding), tidur, merawat diri, mendekati orang; suara meong bisa ON/OFF.

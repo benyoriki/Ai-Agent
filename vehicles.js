@@ -8,6 +8,8 @@ export const SPEC={
  truck:{len:7.05,w:2.3,front:2.4,half:[3.8,3.25],wheel:.5,cab:2.4,name:'Truk besar',tag:'Truk besar'},
  truckM:{len:5.7,w:2.1,front:2.0,half:[3.1,2.7],wheel:.44,cab:2.0,name:'Truk sedang',tag:'Truk sedang'},
  van:{len:4.52,w:1.8,front:1.9,half:[1.9,2.62],wheel:.38,cab:1.9,name:'Mobil operasional',tag:'Mobil operasional'},
+ motor:{len:2.0,w:.8,front:1.0,half:[1.0,1.3],wheel:.3,cab:1.0,name:'Motor',tag:'Motor'},
+ priv:{len:4.2,w:1.72,front:1.75,half:[1.75,2.45],wheel:.33,cab:1.75,name:'Mobil pribadi',tag:'Mobil pribadi'},
  guest:{len:4.3,w:1.75,front:1.8,half:[1.8,2.5],wheel:.34,cab:1.8,name:'Kendaraan tamu',tag:'Kendaraan tamu'}};
 for(const k in SPEC){SPEC[k].back=SPEC[k].len-SPEC[k].front}
 

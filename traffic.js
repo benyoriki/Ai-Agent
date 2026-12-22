@@ -9,7 +9,7 @@ import {BAYLIST,QUEUE,CHECK,LANE} from './layout.js';
 import {SPEC,headX,approachPath} from './vehicles.js';
 import {Trip,DRIVERS,ISSUES,pickIssue,STATE_LABEL} from './visit.js';
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
-const KIND_W={truck:28,truckM:24,van:26,guest:22};
+const KIND_W={truck:28,truckM:24,van:26,guest:18,priv:14,motor:14};
 export class Traffic{
  /* h: {fleet:[{id,kind,v}], drivers:[char], sched, byId, enabled, blocked, log, scene, route, walk, pickStaff, after, rate(), maxQueue(), secPerMin()} */
  constructor(h){this.h=h;this.reset()}
@@ -66,7 +66,7 @@ export class Traffic{
  officeAcquire(t){if(!this.officeHolder||this.officeHolder===t){this.officeHolder=t;return true}return false}
  officeRelease(t){if(this.officeHolder===t)this.officeHolder=null}
  freeBay(kind){const L=this.bays.filter(b=>!b.busy&&b.kinds.includes(kind));if(!L.length)return null;
-  return(kind==='van'||kind==='guest')?(L.find(b=>b.id==='B3')||L[L.length-1]):L[0]}
+  return(kind==='van'||kind==='guest'||kind==='priv'||kind==='motor')?(L.find(b=>b.id==='B3')||L[L.length-1]):L[0]}
  admit(t){ // giliran terdepan boleh masuk bila lot kosong, tidak ada kendaraan yang menunggu keluar, dan ada petak sesuai
   if(this.departWaiting()||(this.lotHolder&&this.lotHolder!==t))return false;
   if(!t.bay){const b=this.freeBay(t.kind);if(!b)return false;b.busy=t;t.bay=b}

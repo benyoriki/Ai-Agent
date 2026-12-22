@@ -9,7 +9,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 /* kumpulan pengemudi (data dummy). id TMU = tamu */
 export const DRIVERS=[
  {id:'TMU-01',nick:'Pak Darto',call:'Pak Darto'},{id:'TMU-02',nick:'Pak Rahmat',call:'Pak Rahmat'},{id:'TMU-03',nick:'Pak Slamet',call:'Pak Slamet'},
- {id:'TMU-04',nick:'Pak Yanto',call:'Pak Yanto'},{id:'TMU-05',nick:'Mas Bagas',call:'Mas Bagas'},{id:'TMU-06',nick:'Pak Jumadi',call:'Pak Jumadi'}];
+ {id:'TMU-04',nick:'Pak Yanto',call:'Pak Yanto'},{id:'TMU-05',nick:'Mas Bagas',call:'Mas Bagas'},{id:'TMU-06',nick:'Pak Jumadi',call:'Pak Jumadi'},{id:'TMU-07',nick:'Bu Maya',call:'Bu Maya'},{id:'TMU-08',nick:'Mas Reza',call:'Mas Reza'}];
 /* jenis masalah kendaraan/driver + bobot kemunculan */
 export const ISSUES={
  none:{w:46,label:'Pengiriman normal'},

@@ -21,15 +21,17 @@ export const OB_ACT={
  leak:{label:'Mengepel lantai bocor',tool:'mop',area:'lorong',who:['OB-01'],need:null},
  coord:{label:'Berkoordinasi dengan rekan OB',tool:null,area:'teras',who:['OB-01','OB-02'],need:null},
  rest:{label:'Beristirahat',tool:null,area:'teras',who:['OB-01','OB-02'],need:null},
+ chairs:{label:'Merapikan kursi',tool:null,area:'umum',who:['OB-02'],need:'kursi'},
+ water:{label:'Menyiram tanaman',tool:'can',area:'halaman',who:['OB-01'],need:'tanaman'},
  help:{label:'Membantu rekan',tool:'broom',area:'teras',who:['OB-02'],need:null}};
 /* laju kotor per menit simulasi */
-const RATE={teras:.0042,lorong:.0036,toilet:.0048,parkir:.0030,kaca:.0018,meja:.0055,fasilitas:.0025,stock:.0016};
+const RATE={kursi:.0035,tanaman:.0024,teras:.0042,lorong:.0036,toilet:.0048,parkir:.0030,kaca:.0018,meja:.0055,fasilitas:.0025,stock:.0016};
 export class ObCrew{
  /* h: {obs:[char,char], walk(c,legs), route(a,b), pt(node), reserve(res,spot)->bool, release(res,spot), scene(pool,parts), log(t), say(c,text), lotBusy(), secPerMin(), world}
     need: kondisi kebersihan 0..1 (1 = sangat butuh) */
  constructor(h){this.h=h;this.reset()}
  reset(){
-  this.need={teras:.35,lorong:.25,toilet:.3,parkir:.2,kaca:.1,meja:.3,fasilitas:.1,stock:.1};
+  this.need={kursi:.3,tanaman:.35,teras:.35,lorong:.25,toilet:.3,parkir:.2,kaca:.1,meja:.3,fasilitas:.1,stock:.1};
   this.bins=[.45,.3];this.gallon=.7;this.spare=3;this.supply=.8;this.hist=[];this.count={};this.stateOf=new Map();
   for(const c of this.h.obs){this.stateOf.set(c,{queue:[],cur:null,idle:rnd(1,3)*(c.r.id==='OB-02'?2.2:1),done:0,sinceCoord:0,last:null,restAt:rnd(7,12)});c.tool=null;c.ob=this.stateOf.get(c)}
   this.coord=null;this.nextCoord=rnd(40,70);this.t=0}
@@ -46,9 +48,9 @@ export class ObCrew{
  choose(c){
   const id=c.r.id,N=this.need,W=this.h.lotBusy?this.h.lotBusy():false,sc=[];
   const add=(k,v)=>{if(v<=0)return;if(this.busyArea(c,OB_ACT[k].area)||this.sameKind(c,k))return;sc.push([k,v+rnd(0,.12)])};
-  if(id==='OB-01'){add('sweep',N.teras);add('mop',N.lorong);add('glass',N.kaca*1.3);add('toilet',N.toilet);if(!W)add('parking',N.parkir*.9);
+  if(id==='OB-01'){add('sweep',N.teras);add('mop',N.lorong);add('glass',N.kaca*1.3);add('toilet',N.toilet);add('water',N.tanaman*.9);if(!W)add('parking',N.parkir*.9);
    if(Math.max(...this.bins)>.55)add('trash',Math.max(...this.bins))}
-  else{add('gallon',this.gallon<.35?1.2-this.gallon:(.5-this.gallon)*.6);add('stock',N.stock+(this.supply<.35?.7:0));add('wipe',N.meja);
+  else{add('gallon',this.gallon<.35?1.2-this.gallon:(.5-this.gallon)*.6);add('stock',N.stock+(this.supply<.35?.7:0));add('wipe',N.meja);add('chairs',N.kursi*.9);
    if(Math.max(...this.bins)>.5)add('haul',Math.max(...this.bins)*1.05);add('facility',N.fasilitas);if(N.teras>.6)add('help',N.teras*.7)}
   if(!sc.length)return{k:'rest'};
   sc.sort((a,b)=>b[1]-a[1]);const top=sc[0];return{k:top[1]>.18?top[0]:'rest'}}
@@ -69,6 +71,8 @@ export class ObCrew{
   case'haul':return[['BIN2',rnd(4,5),'liftbin','mengambil sampah lorong'],['BIN1',rnd(4,5),'liftbin','mengambil sampah teras'],['CRT',rnd(4,6),'liftbin','mengangkut sampah ke troli']];
   case'facility':return[['TM',rnd(5,7),'check','memeriksa lampu dan fasilitas teras'],['D_ADM',rnd(4,6),'check','memeriksa lampu lorong'],['PNL',rnd(5,7),'check','memeriksa panel dan stopkontak']];
   case'ac':return[['D_SND',rnd(7,9),'check','memeriksa AC ruang SND'],['D_ADM',rnd(7,9),'check','memeriksa AC ruang Admin'],['K',rnd(7,9),'check','memeriksa AC area kasir']];
+  case'chairs':return[['EA',rnd(5,7),'check','merapikan kursi area istirahat'],['EC',rnd(5,7),'check','merapikan kursi dan bangku'],['ED',rnd(4,6),'check','merapikan kursi teras']];
+  case'water':return[['D_ADM',rnd(7,9),'wipe','menyiram tanaman depan Tim Admin',{face:{x:15.4,z:9.3}}],['D_ADM',rnd(5,7),'wipe','menyiram tanaman di lorong',{face:{x:17,z:9.3}}]];
   case'binswap':return[['BIN1',rnd(5,7),'liftbin','mengganti kantong sampah'],['BIN2',rnd(5,7),'liftbin','mengganti kantong sampah']];
   case'rest':return[[c.r.id==='OB-01'?'ED':'EE',rnd(9,14),'rest','beristirahat sejenak']];
   default:return[];}
@@ -95,7 +99,7 @@ export class ObCrew{
  applyEffect(k,c){const N=this.need;
   switch(k){case'sweep':case'help':N.teras=.04;break;case'mop':case'leak':N.lorong=.03;break;case'glass':N.kaca=0;break;case'toilet':N.toilet=.02;break;case'parking':N.parkir=.03;break;
   case'trash':case'haul':case'binswap':this.bins=[.02,.02];break;case'gallon':this.gallon=1;if(this.spare>0)this.spare--;else this.supply=Math.min(this.supply,.2);break;
-  case'stock':this.supply=1;this.spare=Math.max(this.spare,3);N.stock=0;break;case'wipe':N.meja=.03;break;case'facility':case'ac':N.fasilitas=0;break}}
+  case'stock':this.supply=1;this.spare=Math.max(this.spare,3);N.stock=0;break;case'wipe':N.meja=.03;break;case'chairs':N.kursi=.03;break;case'water':N.tanaman=0;break;case'facility':case'ac':N.fasilitas=0;break}}
  /* ---------- putaran ---------- */
  update(dt){
   const h=this.h,spm=h.secPerMin?h.secPerMin():4,dm=dt/spm; // dm = menit simulasi
