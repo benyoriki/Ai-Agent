@@ -46,14 +46,13 @@ export class ObCrew{
   st.queue.unshift(p);return p}
  /* ---------- pemilihan tugas berikutnya berdasarkan kebutuhan ---------- */
  choose(c){
-  const id=c.r.id,N=this.need,W=this.h.lotBusy?this.h.lotBusy():false,sc=[];
-  const add=(k,v)=>{if(v<=0)return;if(this.busyArea(c,OB_ACT[k].area)||this.sameKind(c,k))return;sc.push([k,v+rnd(0,.12)])};
-  if(id==='OB-01'){add('sweep',N.teras);add('mop',N.lorong);add('glass',N.kaca*1.3);add('toilet',N.toilet);add('water',N.tanaman*.9);if(!W)add('parking',N.parkir*.9);
-   if(Math.max(...this.bins)>.55)add('trash',Math.max(...this.bins))}
-  else{add('gallon',this.gallon<.35?1.2-this.gallon:(.5-this.gallon)*.6);add('stock',N.stock+(this.supply<.35?.7:0));add('wipe',N.meja);add('chairs',N.kursi*.9);
-   if(Math.max(...this.bins)>.5)add('haul',Math.max(...this.bins)*1.05);add('facility',N.fasilitas);if(N.teras>.6)add('help',N.teras*.7)}
-  if(!sc.length)return{k:'rest'};
-  sc.sort((a,b)=>b[1]-a[1]);const top=sc[0];return{k:top[1]>.18?top[0]:'rest'}}
+  const st=this.s(c),N=this.need,W=this.h.lotBusy?this.h.lotBusy():false,bin=Math.max(...this.bins),sc=[];
+  if(st.done-(st.rested||0)>=st.restAt){st.rested=st.done+1;return{k:'rest'}}
+  // istirahat hanya berkala; di luar itu selalu ada pekerjaan, diurutkan menurut kebutuhan area
+  const add=(k,v)=>{if(this.busyArea(c,OB_ACT[k].area)||this.sameKind(c,k))return;sc.push([k,v+rnd(0,.12)-(st.last===k?1:0)])};
+  if(c.r.id==='OB-01'){add('sweep',N.teras);add('mop',N.lorong);add('glass',N.kaca*1.3);add('toilet',N.toilet);add('water',N.tanaman*.9);if(!W)add('parking',N.parkir*.9);add('trash',bin)}
+  else{add('gallon',this.gallon<.5?1.2-this.gallon:-1);add('stock',N.stock+(this.supply<.35?.7:0));add('wipe',N.meja);add('chairs',N.kursi*.9);add('haul',bin*1.05);add('facility',N.fasilitas);add('help',N.teras*.5)}
+  sc.sort((a,b)=>b[1]-a[1]);return{k:sc.length?sc[0][0]:'rest'}}
  /* ---------- susunan langkah (node, detik, pose, label) per aktivitas ---------- */
  stops(k,c,p){
   const D=n=>[n,rnd(5,8)];
@@ -78,18 +77,31 @@ export class ObCrew{
   default:return[];}
  }
  begin(c,p){
-  const h=this.h,st=this.s(c),a=OB_ACT[p.k];let cur=st.pos||c.r.node,legs=[],pts;const stops=p.k==='coord'?p.stops:this.stops(p.k,c,p);
+  const h=this.h,st=this.s(c),a=OB_ACT[p.k];let cur=st.pos||c.r.node,legs=[],pts,snap=st.snap;const stops=p.k==='coord'?p.stops:this.stops(p.k,c,p);
   if(!stops.length){p.done=true;return false}
   const res=[];
   for(const [node,secs,pose,label,o] of stops){if(o&&o.res){if(!h.reserve(o.res,'TI')){res.forEach(([r,sp])=>h.release(r,sp));return false}res.push([o.res,'TI'])}}
   for(const [node,secs,pose,label,o] of stops){
-   pts=(h.route(cur,node)||[]);
+   pts=(h.route(cur,node)||[]);if(snap){pts=[h.pt(cur),...pts];snap=false}
    const until=p.k==='coord'&&p.until?p.until:null;
    legs.push({p:pts,stop:{d:secs,pose,label,until:until&&node===stops[stops.length-1][0]?until:null,face:o&&o.face?o.face:this.faceFor(node,c)}});cur=node}
-  st.pos=cur;c.home=h.pt(cur);c.tool=a.tool;p.res=res;st.cur=p;p.started=true;
+  st.snap=false;st.still=0;st.age=0;st.pos=cur;c.home=h.pt(cur);c.tool=a.tool;p.res=res;st.cur=p;p.started=true;
   h.walk(c,legs);c.leaving=false;this.hist.unshift({k:p.k,who:c.r.nick,t:h.clock?h.clock():''});if(this.hist.length>40)this.hist.pop();
   h.log(`${c.r.nick} ${a.label.charAt(0).toLowerCase()+a.label.slice(1)}.`,c);return true}
  faceFor(node,c){return null}
+ watch(c,dt){
+  const st=this.s(c),g=c.g&&c.g.position;if(!g||dt<=0)return;
+  if(!st.at||Math.hypot(g.x-st.at[0],g.z-st.at[1])>.3){st.at=[g.x,g.z];st.still=0}else st.still+=dt;
+  if(c.atDest){st.still=0;st.age+=dt}else st.age=0;
+  if(st.still>8)c.pass=1.5; // terhalang: boleh melewati karakter lain
+  if(st.still>20||(st.cur.k!=='coord'&&st.age>45))this.abort(c)}
+ abort(c){
+  const st=this.s(c),p=st.cur,h=this.h;if(!p)return;
+  for(const [r,sp] of p.res||[])h.release(r,sp);
+  c.legs=null;c.leg=null;c.pose='';c.stopped=false;c.atDest=false;c.tool=null;c.ready=true;
+  st.cur=null;st.pos=h.nearest(c);st.snap=true;st.last=p.k;st.still=0;st.idle=1;st.stuck=(st.stuck||0)+1;p.done=true;
+  if(p.k==='coord'&&this.coord)this.coord.phase='end';
+  h.log(`${c.r.nick} mengatur ulang tugasnya karena jalur terhalang.`,c)}
  finish(c){
   const st=this.s(c),p=st.cur,h=this.h;if(!p)return;
   for(const [r,sp] of p.res||[])h.release(r,sp);
@@ -108,7 +120,7 @@ export class ObCrew{
   this.bins=this.bins.map(b=>Math.min(1,b+.0045*dm));this.gallon=Math.max(0,this.gallon-.0038*dm);this.supply=Math.max(0,this.supply-.0016*dm);
   for(const c of h.obs){
    const st=this.s(c);
-   if(st.cur){if(!c.legs&&c.ready&&st.cur.started){this.finish(c)}continue}
+   if(st.cur){if(!c.legs&&c.ready&&st.cur.started)this.finish(c);else this.watch(c,dt);continue}
    if(c.legs||!c.ready||c.conv&&false)continue;
    if((st.idle-=dt)>0)continue;
    let p=st.queue.shift();
@@ -117,7 +129,7 @@ export class ObCrew{
     const ch=this.choose(c);p={k:ch.k,done:false}}
    if(!this.begin(c,p)){if(p.urgent)st.queue.unshift(p);st.idle=3}}
   this.nextCoord-=dm;
-  if(this.coord)this.coordTick()}
+  if(this.coord)this.coordTick(dt)}
  /* ---------- koordinasi: kedua OB bertemu di teras, berbicara, lalu lanjut ---------- */
  startCoord(){
   const [a,b]=this.h.obs,h=this.h;this.nextCoord=rnd(50,90);
@@ -128,12 +140,11 @@ export class ObCrew{
   // posisi saling berhadapan: Dedi di TS (20.5,7.2), Wawan di EB (19.8,5.4)
   const q=n=>({x:h.pt(n)[0],z:h.pt(n)[1]});pa.stops[0][4].face=q('EB');pb.stops[0][4].face=q('TS');
   this.begin(a,pa);this.begin(b,pb);h.log('Dedi dan Wawan bertemu untuk berkoordinasi pekerjaan.')}
- coordTick(){
-  const co=this.coord,h=this.h,{a,b}=co;co.t+=0;
-  const atA=a.atDest&&a.task!==undefined&&this.s(a).cur&&this.s(a).cur.k==='coord',atB=b.atDest&&this.s(b).cur&&this.s(b).cur.k==='coord';
-  if(co.phase==='go'&&atA&&atB){co.phase='talk';co.sc=h.scene('ob:coord',{A:a,B:b});co.wt=0}
-  if(co.phase==='talk'){co.wt=(co.wt||0)+.05;if(!co.sc||co.sc.finished||co.wt>40){co.phase='end';setTimeout(()=>{},0);}}
-  if(co.phase==='end'&&!this.s(a).cur&&!this.s(b).cur)this.coord=null}
+ coordTick(dt){
+  const co=this.coord,h=this.h,{a,b}=co,on=c=>this.s(c).cur?.k==='coord';co.t+=dt;
+  if(co.phase==='go'&&on(a)&&on(b)&&a.atDest&&b.atDest){co.phase='talk';co.t=0;co.sc=h.scene('ob:coord',{A:a,B:b})}
+  if((co.phase==='talk'&&(!co.sc||co.sc.finished||co.t>20))||(co.phase==='go'&&co.t>30))co.phase='end';
+  if(co.phase==='end'&&!on(a)&&!on(b))this.coord=null}
  dirty(area,amount=.4){if(this.need[area]!==undefined)this.need[area]=Math.min(1,this.need[area]+amount)}
  status(){return this.h.obs.map(c=>{const st=this.s(c);return{id:c.r.id,nick:c.r.nick,task:st.cur?OB_ACT[st.cur.k].label:'Siaga',done:st.done}})}
 }

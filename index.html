@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0a1a3a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f7bff'/%3E%3Cstop offset='1' stop-color='%233de0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2307122b'/%3E%3Cpath d='M18 12h8v16l16-16h10L34 30l19 22H42L26 34v18h-8z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e})</script>
 <title>KANTOR AI ANGET – Virtual Office Simulation</title>
 <meta name="description" content="KANTOR AI ANGET – Virtual Office Simulation. Powered by Benyoriki. Simulasi kantor 3D lokal dengan data dummy, bukan agen AI sungguhan.">
 <meta name="application-name" content="KANTOR AI ANGET"><meta name="author" content="Benyoriki"><meta property="og:title" content="KANTOR AI ANGET – Virtual Office Simulation"><meta property="og:description" content="Virtual Office Simulation · Powered by Benyoriki">
@@ -211,13 +214,14 @@ document.addEventListener('DOMContentLoaded',function(){startSplash();boot()});
 <div id="splash"><canvas id="spfx" aria-hidden="true"></canvas><h1>KANTOR <b>AI</b> ANGET</h1><div class="sub">VIRTUAL OFFICE SIMULATION · POWERED BY BENYORIKI</div><div id="flow" aria-label="Diagram alur sistem Kantor AI Anget"></div><div class="cap" id="spcap">Menyalakan sistem…</div><div class="bar"><i id="spbar"></i></div><div class="pp"><span id="sppp">0%</span> · <span id="spstep">Langkah 1 / 11</span></div><button class="retry" id="spretry" type="button">⟳ Coba lagi</button><button class="skip" id="spskip" type="button">Lewati ›</button></div>
 <div id="app">
 <header class="pn">
-  <div class="logo"><span class="mark"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#3de0ff"/></linearGradient></defs><path d="M16 10h9v18l17-18h11L36 29l19 25H43L25 35v19h-9z" fill="url(#kg)"/><path d="M44 10h10v7z" fill="#fff" opacity=".85"/></svg></span><div>KANTOR <b>AI</b> ANGET<div class="dev">sistem developer <a href="https://benyoriki.com" target="_blank" rel="noopener noreferrer">benyoriki.com</a></div><small>Virtual Office Simulation</small><small class="pw">Powered by Benyoriki</small></div></div>
+  <div class="logo"><span class="mark"><img src="icon.svg" alt=""></span><div>KANTOR <b>AI</b> ANGET<div class="dev">sistem developer <a href="https://benyoriki.com" target="_blank" rel="noopener noreferrer">benyoriki.com</a></div><small>Virtual Office Simulation</small><small class="pw">Powered by Benyoriki</small></div></div>
   <div class="chip"><i></i><span>SIMULATION</span></div>
   <div class="clock hd" title="Jam realtime"><b id="clk">--:--:--</b><small id="dt"></small></div>
   <div class="clock sim" title="Jam simulasi kantor"><b id="sclk">08:00</b><small id="sday">Hari 1</small></div>
   <div class="work" aria-label="Status pekerjaan"><div class="wk run"><h2><i></i>Kerja berjalan</h2><b id="wkOk">-</b><div class="meter"><s id="wkBar"></s></div><p id="wkOkT">Memuat…</p></div><div class="wk ok" id="wkBad"><h2><i></i>Terkendala</h2><b id="wkN">0</b><div class="meter"><s></s></div><p id="wkBadT">Semua lancar</p></div></div>
   <div class="stats" hidden><span><b>12+2</b><small>Karyawan+OB</small></span><span><b>1</b><small>Kucing</small></span><span><b>9</b><small>Komputer</small></span><span><b id="stveh">0/0</b><small>Kendaraan/antre</small></span><span><b id="stpow">⚡ ON</b><small>Listrik·Net·AC</small></span><span><b id="stclk">08:00</b><small>Jam kantor</small></span><span class="wide"><b id="actst">-</b><small>Aktivitas</small></span><span><b id="run">RUNNING</b><small>Simulasi</small></span></div>
   <div class="seg"><button data-m="day" class="on" title="Mode siang" aria-label="Mode siang">☀<em> Siang</em></button><button data-m="night" title="Mode malam" aria-label="Mode malam">☾<em> Malam</em></button></div>
+  <button id="pwa" type="button" title="Instal aplikasi" aria-label="Instal aplikasi di perangkat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 10l4.5 4.5L16.5 10M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></button>
   <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
 </header>
 
@@ -261,5 +265,12 @@ document.addEventListener('DOMContentLoaded',function(){startSplash();boot()});
 <footer id="foot" class="dk">KANTOR AI ANGET · Virtual Office Simulation · Powered by Benyoriki · V9 · data dummy lokal</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
+<div id="pwah" role="dialog" aria-label="Cara instal" hidden><b>Instal KANTOR AI ANGET</b><p></p><button type="button">Tutup</button></div>
+<script>(()=>{const btn=document.getElementById('pwa'),box=document.getElementById('pwah'),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(app)btn.hidden=true;
+btn.onclick=async()=>{const p=window.__bip;if(p){window.__bip=null;p.prompt();await p.userChoice;return}
+ box.querySelector('p').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'Di Safari: ketuk tombol Bagikan, lalu pilih “Tambah ke Layar Utama”.':'Di Chrome: ketuk menu ⋮, lalu pilih “Instal aplikasi” atau “Tambahkan ke layar utama”. Jika sudah terpasang, buka dari layar utama.';box.hidden=false};
+box.querySelector('button').onclick=()=>box.hidden=true;addEventListener('appinstalled',()=>{btn.hidden=true;box.hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})()</script>
 </body>
 </html>

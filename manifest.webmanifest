@@ -1,0 +1,29 @@
+{
+ "id": "./",
+ "name": "KANTOR AI ANGET",
+ "short_name": "Kantor AI",
+ "description": "Virtual Office Simulation · Powered by Benyoriki",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#061028",
+ "theme_color": "#0a1a3a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

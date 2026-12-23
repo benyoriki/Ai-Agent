@@ -568,7 +568,7 @@ const prod=c=>c.totT?Math.round((c.workT||0)/c.totT*100):0,api={prod,PC,VM,pcInf
   route:routeFn,walk:walkFn,pickStaff:staff,after:(fn,t)=>timers.push({fn,t}),rate:()=>ST.sim.vehRate||1,maxQueue:()=>ST.sim.maxQueue||4,secPerMin:()=>ST.sim.secPerMin});
  stp('veh',!!traffic,'sistem kendaraan gagal');stp('orch',!!sched.stats);
  const lotBusy=()=>traffic.trips.some(t=>['enter1','inspect','enter2','park','depart'].includes(t.state)||t.state==='final'&&t.finalDone);
- crew=new ObCrew({obs:OB,walk:walkFn,route:routeFn,pt,reserve:(r,sp)=>!!sched.acquire(r,sp),release:(r,sp)=>sched.release(r,sp),scene:sceneConv,
+ crew=new ObCrew({nearest:c=>{const d=n=>{const p=pt(n);return Math.hypot(p[0]-c.g.position.x,p[1]-c.g.position.z)};return Object.keys(NODES).reduce((a,b)=>d(b)<d(a)?b:a)},obs:OB,walk:walkFn,route:routeFn,pt,reserve:(r,sp)=>!!sched.acquire(r,sp),release:(r,sp)=>sched.release(r,sp),scene:sceneConv,
   log:(t,c)=>{sched.emit({kind:'act',id:c&&c.r.id,nick:c&&c.r.nick,div:'ob',text:t});if(c)addHist(c,t)},lotBusy,secPerMin:()=>ST.sim.secPerMin,clock:()=>sched.clock(),rain:()=>world.rain});
  CATB=new CatBrain({people:()=>HUM,vehicles:()=>FLEET.map(f=>f.v),enabled:()=>ST.sim.cat!==false,onMeow:()=>meowSound(ST.sim.sound),
   noticed:(cat,list)=>{for(const p of list){if(p.conv||p.legs&&p.v>.5)continue;if(Math.random()<(p.div==='ob'?.9:.35)){p.look=CATREF;p.ls=3.2;
